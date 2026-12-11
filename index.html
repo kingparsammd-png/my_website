@@ -1,353 +1,380 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="sad">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AuraNexus | بازی و گفتگو</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+<title>نکسوس‌هاب | NexusHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Noto+Naskh+Arabic:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07060f;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--cyan:#22e4ff;--pink:#ff3ea5;--violet:#8b5cf6;--txt:#eef0ff}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
-#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
-.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;animation:float 14s ease-in-out infinite}
-.b1{width:340px;height:340px;background:var(--violet);top:8%;right:-80px}
-.b2{width:300px;height:300px;background:var(--pink);bottom:6%;left:-90px;animation-delay:-6s}
-@keyframes float{50%{transform:translate(40px,-60px) scale(1.15)}}
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(7,6,15,.6);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:1.4rem;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 14px var(--cyan);direction:ltr}
-.links{display:flex;gap:26px}
-.links a{color:var(--txt);text-decoration:none;opacity:.8;transition:.2s}
-.links a:hover{opacity:1;color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
-#burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);font-size:1.4rem;border-radius:10px;padding:2px 12px;cursor:pointer}
-main{position:relative;z-index:1}
-section{padding:70px 5vw;max-width:1100px;margin:auto}
-.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;line-height:1.3;text-shadow:0 0 30px rgba(34,228,255,.5)}
-.hero p{max-width:520px;margin:18px 0 28px;opacity:.75;line-height:2}
-.btn{font-family:inherit;cursor:pointer;border:1px solid var(--cyan);background:rgba(34,228,255,.08);color:var(--txt);padding:10px 24px;border-radius:12px;font-size:1rem;transition:.25s;box-shadow:0 0 14px rgba(34,228,255,.25)}
-.btn:hover{background:var(--cyan);color:#001;box-shadow:0 0 28px var(--cyan)}
-h2{font-size:1.8rem;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 0 26px rgba(255,62,165,.35)}
-.card .ic{font-size:2.2rem}
-.card h3{margin:10px 0 4px}
-.card small{opacity:.65}
-.overlay{position:fixed;inset:0;z-index:90;background:rgba(3,2,10,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
-.overlay.on{display:flex}
-.modal{width:min(440px,100%);max-height:92vh;overflow:auto;background:#100e1f;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;box-shadow:0 0 50px rgba(139,92,246,.4)}
-.modal .x{float:left;background:none;border:0;color:var(--txt);font-size:1.5rem;cursor:pointer}
-.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;direction:ltr}
-.cell{aspect-ratio:1;background:var(--glass);border:1px solid var(--line);border-radius:12px;font-size:2rem;color:var(--cyan);cursor:pointer;font-family:inherit}
-.cell.o{color:var(--pink)}
-.mem{grid-template-columns:repeat(4,1fr)}
-.mem .cell{font-size:1.8rem}
-.msg{min-height:1.6em;margin:8px 0;color:var(--cyan)}
-input[type=number]{font-family:inherit;width:120px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--txt);text-align:center;font-size:1.1rem}
-canvas#snk{background:#05040c;border:1px solid var(--line);border-radius:12px;max-width:100%}
-.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px;direction:ltr}
-.pad .btn{padding:8px}
-.qlist{display:flex;flex-direction:column;gap:10px;max-width:640px}
-.q{text-align:right;font-family:inherit;color:var(--txt);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;transition:.25s;font-size:1rem}
-.q:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,228,255,.3);transform:translateX(-4px)}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.tabs .btn.act{background:var(--cyan);color:#001}
-#chat{position:fixed;top:0;right:0;left:0;z-index:80;transform:translateY(-110%);transition:transform .6s cubic-bezier(.2,.9,.2,1);background:rgba(14,12,30,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--cyan);box-shadow:0 10px 50px rgba(34,228,255,.3);padding:18px 5vw 22px}
-#chat.open{transform:none}
-#chat .in{max-width:720px;margin:auto}
-.bub{padding:12px 16px;border-radius:16px;margin:10px 0;line-height:2;max-width:92%}
-.bub.u{background:rgba(139,92,246,.35);margin-right:0;margin-left:auto}
-.bub.a{background:var(--glass);border:1px solid var(--line)}
-.dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:var(--cyan);animation:bounce 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{50%{transform:translateY(-9px)}}
-footer{position:relative;z-index:1;text-align:center;padding:30px;opacity:.5}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-@media(max-width:700px){#burger{display:block}.links{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;padding:18px 5vw;background:rgba(7,6,15,.95)}.links.on{display:flex}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ============ تم‌ها: همه رنگ‌ها و فونت‌ها اینجا تعریف می‌شوند ============ */
+:root,[data-theme="sad"]{
+  --bg:#0a111f;--bg2:#16223b;--surface:rgba(28,40,66,.55);--text:#cfd9ee;--muted:#8393b3;
+  --accent:#7a9cd6;--accent2:#4d6fa8;--border:rgba(122,156,214,.22);--shadow:0 10px 40px rgba(0,0,0,.45);
+  --fh:'Vazirmatn',sans-serif;--fb:'Vazirmatn',sans-serif;--r:20px;--bw:1px;--bs:solid;--dur:.9s;--hw:300;
+}
+[data-theme="horror"]{
+  --bg:#030000;--bg2:#1a0003;--surface:rgba(22,0,2,.75);--text:#ead9d5;--muted:#a37b76;
+  --accent:#d00f1f;--accent2:#7a0610;--border:rgba(208,15,31,.35);--shadow:0 0 30px rgba(208,15,31,.25),0 12px 40px #000;
+  --fh:'Lalezar','Vazirmatn',sans-serif;--fb:'Vazirmatn',sans-serif;--r:3px;--bw:1px;--bs:solid;--dur:.25s;--hw:400;
+}
+[data-theme="classic"]{
+  --bg:#efe3c8;--bg2:#dccba5;--surface:rgba(255,249,234,.75);--text:#3a2a1a;--muted:#7b6650;
+  --accent:#8a5524;--accent2:#b98445;--border:#a98a5a;--shadow:0 6px 18px rgba(80,55,20,.25);
+  --fh:'Noto Naskh Arabic',serif;--fb:'Noto Naskh Arabic',serif;--r:4px;--bw:3px;--bs:double;--dur:.6s;--hw:700;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:var(--fb);color:var(--text);min-height:100vh;padding-bottom:130px;line-height:1.9;
+  background:radial-gradient(circle at 80% 0%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;
+  transition:background-color var(--dur),color var(--dur);overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1150px;margin:0 auto;padding:0 18px}
+
+/* ============ هدر ============ */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  background:var(--surface);border-bottom:var(--bw) var(--bs) var(--border);transition:all var(--dur)}
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;max-width:1150px;margin:auto}
+.brand{font-family:var(--fh);font-size:1.5rem;font-weight:var(--hw);color:var(--accent);letter-spacing:.5px}
+nav{display:flex;gap:4px;flex:1}
+nav a{color:var(--text);text-decoration:none;padding:4px 12px;border-radius:var(--r);transition:.3s}
+nav a:hover{background:var(--border);color:var(--accent)}
+.themes{display:flex;gap:6px}
+.themes button{padding:4px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:.85rem;transition:.3s}
+.themes button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.clock{font-size:.82rem;color:var(--muted);text-align:left;line-height:1.4}
+.clock b{display:block;color:var(--text);font-size:1rem;font-weight:600}
+@media(max-width:760px){.clock{width:100%;display:flex;justify-content:space-between;align-items:center}.clock b{display:inline}nav{order:3;width:100%;flex:none;justify-content:center}}
+
+/* ============ بخش اصلی ============ */
+.hero{text-align:center;padding:90px 0 50px}
+.hero h1{font-family:var(--fh);font-weight:var(--hw);font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.5;color:var(--text);position:relative;display:inline-block;transition:color var(--dur)}
+.hero p{max-width:620px;margin:14px auto 28px;color:var(--muted);font-size:1.1rem}
+.search{display:flex;max-width:520px;margin:auto;border:var(--bw) var(--bs) var(--border);border-radius:var(--r);background:var(--surface);backdrop-filter:blur(10px);overflow:hidden;box-shadow:var(--shadow)}
+.search input{flex:1;background:none;border:0;padding:12px 18px;font-size:1rem;outline:0}
+.search input::placeholder{color:var(--muted)}
+.search span{padding:12px 16px;color:var(--accent)}
+section{padding:40px 0}
+h2{font-family:var(--fh);font-weight:var(--hw);font-size:2rem;color:var(--accent);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:var(--bw) var(--bs) var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(8px);transition:background var(--dur),border-color var(--dur),transform .3s}
+.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--accent2),var(--bg2))}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:rgba(0,0,0,.25);transition:.3s}
+.vthumb:hover .pl{background:rgba(0,0,0,.45);font-size:3.1rem}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.meta h3{font-size:1.05rem;font-weight:600}
+.like{font-size:1.5rem;color:var(--muted);transition:.25s}
+.like[aria-pressed="true"]{color:#e63950;transform:scale(1.15)}
+.songs{display:flex;flex-direction:column;gap:12px}
+.song{display:flex;align-items:center;gap:14px;padding:10px 14px}
+.song.on{border-color:var(--accent)}
+.sc{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--accent),var(--bg2));object-fit:cover;overflow:hidden;position:relative}
+.sc img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.song .info{flex:1;min-width:0}.song .info b{display:block}.song .info small{color:var(--muted)}
+.sp{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:1rem}
+.empty{color:var(--muted);padding:20px 0}
+footer{text-align:center;color:var(--muted);padding:30px 18px;font-size:.9rem}
+
+/* ============ مودال ویدیو ============ */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fi .3s}
+.modal[hidden]{display:none}
+.vbox{width:min(960px,100%);background:#000;border:var(--bw) var(--bs) var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);direction:ltr}
+.vtop{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg2);color:var(--text);direction:rtl}
+.vbox video{width:100%;max-height:70vh;display:block;background:#000;cursor:pointer}
+.vctl{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);color:var(--text)}
+.vctl button{font-size:1.2rem;padding:2px 8px}
+.vctl .t{font-size:.8rem;min-width:84px;text-align:center;direction:rtl}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--border);direction:ltr;flex:1;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--accent)}
+.vctl .vol{flex:none;width:80px}
+
+/* ============ پخش‌کننده موسیقی ============ */
+#mp{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 20px));z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 18px;
+  background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:var(--bw) var(--bs) var(--border);border-radius:var(--r);box-shadow:var(--shadow);transition:background var(--dur),border-color var(--dur)}
+.disc{width:52px;height:52px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--bg2));border:2px solid var(--accent);animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.on{animation-play-state:running}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.disc::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
+.mi{min-width:110px;flex:1}.mi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--muted)}
+.mc{display:flex;align-items:center;gap:6px;direction:ltr}
+.mc button{font-size:1.1rem;width:38px;height:38px;border-radius:50%}
+.mc .big{background:var(--accent);color:var(--bg);font-size:1.2rem;width:46px;height:46px}
+.mseek{display:flex;align-items:center;gap:8px;flex:2;min-width:200px;font-size:.78rem;color:var(--muted)}
+.mvol{display:flex;align-items:center;gap:6px}.mvol input{width:80px;flex:none}
+@media(max-width:700px){.mseek{order:5;flex-basis:100%}.mvol{display:none}}
+
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:200;background:var(--accent);color:var(--bg);padding:8px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.4s}
+#toast.show{opacity:1}
+
+/* ============ انیمیشن‌ها ============ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fi{from{opacity:0}}
+[data-theme="sad"] .hero h1{animation:sadfade 6s ease-in-out infinite alternate}
+@keyframes sadfade{from{opacity:.72}to{opacity:1}}
+/* افکت گلیچ فقط در حالت ترسناک */
+[data-theme="horror"] .hero h1::before,[data-theme="horror"] .hero h1::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+[data-theme="horror"] .hero h1::before{color:#ff1a2b;animation:gl1 2.6s infinite steps(1);clip-path:inset(0 0 55% 0)}
+[data-theme="horror"] .hero h1::after{color:#0ff;opacity:.55;animation:gl2 3.1s infinite steps(1);clip-path:inset(55% 0 0 0)}
+@keyframes gl1{0%,88%,100%{transform:none}90%{transform:translate(-5px,2px)}94%{transform:translate(4px,-2px)}}
+@keyframes gl2{0%,80%,100%{transform:none}83%{transform:translate(5px,-1px)}87%{transform:translate(-4px,2px)}}
+[data-theme="horror"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:#000;opacity:0;animation:flick 7s infinite}
+@keyframes flick{0%,92%,100%{opacity:0}93%{opacity:.55}94%{opacity:0}96%{opacity:.7}97%{opacity:0}}
+[data-theme="horror"] .card:hover{box-shadow:0 0 35px rgba(208,15,31,.55),0 14px 50px #000}
+[data-theme="classic"] body{background-image:radial-gradient(circle at 50% 0%,rgba(255,255,255,.4),transparent 55%),repeating-linear-gradient(0deg,rgba(120,90,40,.04) 0 2px,transparent 2px 5px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas><div class="blob b1"></div><div class="blob b2"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<nav>
-  <div class="brand">AuraNexus</div>
-  <button id="burger" aria-label="منو">☰</button>
-  <div class="links" id="links">
-    <a href="#home">خانه</a><a href="#games">بازی‌ها</a><a href="#bots">ربات‌های هوشمند</a>
+<header>
+  <div class="hbar">
+    <div class="brand">NexusHub</div>
+    <nav>
+      <a href="#home">خانه</a><a href="#videos">ویدیوها</a><a href="#music">موسیقی</a>
+    </nav>
+    <div class="themes" role="group" aria-label="انتخاب حالت">
+      <button data-t="sad" aria-pressed="true">🌧 غمگین</button>
+      <button data-t="horror" aria-pressed="false">🩸 ترسناک</button>
+      <button data-t="classic" aria-pressed="false">📜 کلاسیک</button>
+    </div>
+    <div class="clock"><span id="date"></span><b id="time"></b></div>
   </div>
-</nav>
+</header>
 
-<div id="chat"><div class="in">
-  <button class="btn" id="chatClose" style="float:left">بستن ✕</button>
-  <div id="chatBody"></div>
-</div></div>
+<main class="wrap">
+  <div class="hero" id="home">
+    <h1 id="ttl" data-text="به دنیای افسانه‌ای خوش آمدید">به دنیای افسانه‌ای خوش آمدید</h1>
+    <p id="sub"></p>
+    <div class="search"><input id="q" type="search" placeholder="جستجو در ویدیوها و آهنگ‌ها..." aria-label="جستجو"><span>🔍</span></div>
+  </div>
 
-<main>
-  <section class="hero" id="home">
-    <h1>جایی که بازی و دانش<br>در نور نئون به هم می‌رسند</h1>
-    <p>چند بازی سریع بازی کنید و از ربات‌های علمی، مذهبی و تاریخی درباره ایران بپرسید.</p>
-    <button class="btn" onclick="document.getElementById('games').scrollIntoView()">شروع بازی</button>
-  </section>
-
-  <section id="games"><h2>سالن بازی</h2><div class="grid" id="gameGrid"></div></section>
-
-  <section id="bots"><h2>ربات‌های هوشمند</h2>
-    <div class="tabs" id="tabs"></div>
-    <div class="qlist" id="qlist"></div>
-  </section>
+  <section id="videos"><h2 class="rv">ویدیوها</h2><div class="grid" id="vg"></div><p class="empty" id="ve" hidden>ویدیویی با این نام پیدا نشد.</p></section>
+  <section id="music"><h2 class="rv">موسیقی</h2><div class="songs" id="sl"></div><p class="empty" id="se" hidden>آهنگی با این نام پیدا نشد.</p></section>
 </main>
+<footer>ساخته‌شده با ♥ برای شب‌های بلند و خاطره‌های دور — NexusHub</footer>
 
-<div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
-<footer>AuraNexus © ۲۰۲۶</footer>
+<!-- مودال ویدیو -->
+<div class="modal" id="vm" hidden role="dialog" aria-modal="true" aria-label="پخش ویدیو">
+  <div class="vbox">
+    <div class="vtop"><b id="vt"></b><button id="vx" aria-label="بستن" style="font-size:1.4rem">✕</button></div>
+    <video id="vv" playsinline></video>
+    <div class="vctl">
+      <button id="vp" aria-label="پخش/توقف">▶</button>
+      <input type="range" id="vs" min="0" max="1000" value="0" aria-label="جلو و عقب">
+      <span class="t" id="vtm">۰:۰۰ / ۰:۰۰</span>
+      <span aria-hidden="true">🔊</span><input type="range" class="vol" id="vvol" min="0" max="1" step=".05" value="1" aria-label="صدا">
+      <button id="vf" aria-label="تمام‌صفحه">⛶</button>
+    </div>
+  </div>
+</div>
+
+<!-- پخش‌کننده شناور -->
+<div id="mp">
+  <div class="disc" id="disc"></div>
+  <div class="mi"><b id="mt">—</b><small id="ma"></small></div>
+  <div class="mc">
+    <button id="pv" aria-label="قبلی">⏮</button>
+    <button id="pp" class="big" aria-label="پخش/توقف">▶</button>
+    <button id="nx" aria-label="بعدی">⏭</button>
+  </div>
+  <button class="like" id="ml" aria-label="پسندیدن">♡</button>
+  <div class="mseek"><span id="mc">۰:۰۰</span><input type="range" id="ms" min="0" max="1000" value="0" aria-label="جلو و عقب آهنگ"><span id="md">۰:۰۰</span></div>
+  <div class="mvol"><span aria-hidden="true">🔊</span><input type="range" id="mv" min="0" max="1" step=".05" value=".8" aria-label="صدا"></div>
+  <audio id="au" preload="metadata"></audio>
+</div>
+<div id="toast" role="status"></div>
 
 <script>
-"use strict";
-/* ---------- Data (hardcoded JSON) ---------- */
-const BOTS = {
-  science: { name: "AuraScience", title: "چت‌بات علمی", qa: [
-    {q:"چرا آسمان آبی است؟",a:"نور آبی طول موج کوتاه‌تری دارد و در جو زمین بیشتر از رنگ‌های دیگر پراکنده می‌شود. به این پدیده پراکندگی رایلی می‌گویند."},
-    {q:"سیاه‌چاله چیست؟",a:"ناحیه‌ای در فضا که گرانش آن چنان قوی است که هیچ چیز، حتی نور، نمی‌تواند از آن بگریزد."},
-    {q:"DNA چیست؟",a:"مولکولی مارپیچ که اطلاعات ژنتیکی همه موجودات زنده را در خود نگه می‌دارد."},
-    {q:"سرعت نور چقدر است؟",a:"در خلأ حدود ۳۰۰٬۰۰۰ کیلومتر بر ثانیه است."},
-    {q:"اینترنت چگونه کار می‌کند؟",a:"داده‌ها به بسته‌های کوچک تقسیم می‌شوند و از مسیرهای مختلفِ شبکه‌ای جهانی از رایانه‌ها عبور می‌کنند و در مقصد دوباره کنار هم قرار می‌گیرند."}
-  ]},
-  faith: { name: "AuraFaith", title: "چت‌بات مذهبی", qa: [
-    {q:"فلسفه روزه چیست؟",a:"روزه به خودسازی، تقوا و همدلی با نیازمندان کمک می‌کند."},
-    {q:"زکات چیست؟",a:"بخشی از دارایی که با شرایط مشخص شرعی به نیازمندان داده می‌شود."},
-    {q:"قرآن چند سوره دارد؟",a:"قرآن ۱۱۴ سوره دارد."},
-    {q:"حج در چه ماهی انجام می‌شود؟",a:"مناسک حج در ماه ذی‌الحجه، آخرین ماه قمری، انجام می‌شود."},
-    {q:"نمازهای واجب روزانه کدام‌اند؟",a:"پنج نماز: صبح، ظهر، عصر، مغرب و عشا."}
-  ]},
-  history: { name: "AuraHistory", title: "چت‌بات تاریخ ایران", qa: [
-    {q:"هخامنشیان را چه کسی بنیان نهاد؟",a:"کورش بزرگ، حدود سال ۵۵۰ پیش از میلاد."},
-    {q:"ساخت تخت جمشید در زمان چه کسی آغاز شد؟",a:"در زمان داریوش بزرگ، حدود ۵۱۸ پیش از میلاد."},
-    {q:"سلسله ساسانی چه زمانی تشکیل شد؟",a:"اردشیر بابکان آن را در سال ۲۲۴ میلادی بنیان گذاشت و تا حمله اعراب در حدود ۶۵۱ میلادی ادامه یافت."},
-    {q:"صفویه چگونه آغاز شد؟",a:"شاه اسماعیل یکم در سال ۱۵۰۱ میلادی در تبریز تاج‌گذاری کرد."},
-    {q:"انقلاب مشروطه کی رخ داد؟",a:"در سال ۱۲۸۵ خورشیدی (۱۹۰۶ میلادی) با فرمان مشروطیت مظفرالدین‌شاه قاجار."}
-  ]}
-};
+/* ==========================================================
+   کتابخانه رسانه — اینجا فایل‌های خودتان را اضافه کنید
+   (گیت‌هاب پیج نمی‌تواند پوشه را بخواند، پس هر فایل باید اینجا ثبت شود)
+   ========================================================== */
 
-/* ---------- Sound (Web Audio) ---------- */
-let AC = null;
-function beep(f = 520, d = .08) {
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const o = AC.createOscillator(), g = AC.createGain();
-    o.frequency.value = f; o.type = "sine";
-    g.gain.setValueAtTime(.08, AC.currentTime);
-    g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
-    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
-  } catch (e) { /* audio unavailable */ }
-}
-document.addEventListener("click", e => { if (e.target.closest("button,.card,.cell")) beep(); });
-
-/* ---------- Particles ---------- */
-(function () {
-  const c = document.getElementById("fx"), x = c.getContext("2d");
-  let W, H, P = [];
-  function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  size(); addEventListener("resize", size);
-  for (let i = 0; i < 50; i++) P.push({x: Math.random() * 2000, y: Math.random() * 1200, r: Math.random() * 2 + .5, s: Math.random() * .4 + .1, h: Math.random() < .5 ? "34,228,255" : "255,62,165"});
-  (function loop() {
-    x.clearRect(0, 0, W, H);
-    for (const p of P) {
-      p.y -= p.s; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
-      x.beginPath(); x.arc(p.x % W, p.y, p.r, 0, 6.3);
-      x.fillStyle = `rgba(${p.h},.7)`; x.shadowBlur = 12; x.shadowColor = `rgb(${p.h})`; x.fill();
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
-
-/* ---------- Nav ---------- */
-const links = document.getElementById("links");
-document.getElementById("burger").onclick = () => links.classList.toggle("on");
-links.addEventListener("click", () => links.classList.remove("on"));
-
-/* ---------- Bots ---------- */
-const tabs = document.getElementById("tabs"), qlist = document.getElementById("qlist");
-const chat = document.getElementById("chat"), chatBody = document.getElementById("chatBody");
-let typingTimer = null;
-function showBot(key) {
-  [...tabs.children].forEach(b => b.classList.toggle("act", b.dataset.k === key));
-  qlist.innerHTML = "";
-  BOTS[key].qa.forEach(item => {
-    const b = document.createElement("button");
-    b.className = "q"; b.textContent = item.q;
-    b.onclick = () => ask(key, item);
-    qlist.appendChild(b);
-  });
-}
-Object.keys(BOTS).forEach(k => {
-  const b = document.createElement("button");
-  b.className = "btn"; b.dataset.k = k; b.textContent = BOTS[k].title;
-  b.onclick = () => showBot(k);
-  tabs.appendChild(b);
-});
-function ask(key, item) {
-  clearTimeout(typingTimer);
-  chat.classList.add("open");
-  chatBody.innerHTML = "";
-  const u = document.createElement("div"); u.className = "bub u"; u.textContent = item.q;
-  const a = document.createElement("div"); a.className = "bub a";
-  a.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
-  chatBody.append(u, a);
-  typingTimer = setTimeout(() => { a.textContent = item.a; beep(780, .12); }, 1500);
-}
-document.getElementById("chatClose").onclick = () => { clearTimeout(typingTimer); chat.classList.remove("open"); };
-showBot("science");
-
-/* ---------- Games ---------- */
-const ov = document.getElementById("ov"), modal = document.getElementById("modal");
-let cleanup = null;
-function openGame(g) {
-  modal.innerHTML = `<button class="x" aria-label="بستن">✕</button><h3>${g.name}</h3><div id="gbox"></div>`;
-  ov.classList.add("on");
-  modal.querySelector(".x").onclick = closeGame;
-  g.run(document.getElementById("gbox"));
-}
-function closeGame() { if (cleanup) cleanup(); cleanup = null; ov.classList.remove("on"); modal.innerHTML = ""; }
-ov.addEventListener("click", e => { if (e.target === ov) closeGame(); });
-
-const GAMES = [
-  {name: "دوز", icon: "❌", desc: "مقابل رایانه", run: tictactoe},
-  {name: "حدس عدد", icon: "🎯", desc: "عددی بین ۱ تا ۱۰۰", run: guess},
-  {name: "حافظه", icon: "🧠", desc: "جفت‌ها را پیدا کنید", run: memory},
-  {name: "مار", icon: "🐍", desc: "کلاسیک و سریع", run: snake}
+const VIDEOS = [
+  // برای اضافه کردن ویدیوی جدید، یک خط مثل خطوط زیر کپی کنید و اسم فایل را اینجا بنویسید
+  // id: شناسه یکتا (انگلیسی و بدون فاصله) | title: عنوان | src: مسیر فایل ویدیو | cover: مسیر عکس کاور (اختیاری)
+  { id: 'video1', title: 'ویدیوی اول',  src: 'videos/video1.mp4', cover: 'covers/video1.jpg' },
+  { id: 'video2', title: 'ویدیوی دوم',  src: 'videos/video2.mp4', cover: 'covers/video2.jpg' },
+  { id: 'video3', title: 'ویدیوی سوم',  src: 'videos/video3.mp4', cover: 'covers/video3.jpg' },
+  // مثال: { id: 'video4', title: 'ویدیوی چهارم', src: 'videos/video4.mp4', cover: 'covers/video4.jpg' },
 ];
-const grid = document.getElementById("gameGrid");
-GAMES.forEach(g => {
-  const d = document.createElement("div");
-  d.className = "card"; d.tabIndex = 0;
-  d.innerHTML = `<div class="ic">${g.icon}</div><h3>${g.name}</h3><small>${g.desc}</small>`;
-  d.onclick = () => openGame(g);
-  d.onkeydown = e => { if (e.key === "Enter") openGame(g); };
-  grid.appendChild(d);
+
+const SONGS = [
+  // برای اضافه کردن آهنگ جدید، اسم فایل را اینجا بنویسید (فایل صوتی را در پوشه music بگذارید)
+  // id: شناسه یکتا | title: نام آهنگ | artist: خواننده | src: مسیر فایل | cover: عکس کاور (اختیاری)
+  { id: 'song1', title: 'آهنگ اول',  artist: 'هنرمند اول',  src: 'music/song1.mp3', cover: 'covers/song1.jpg' },
+  { id: 'song2', title: 'آهنگ دوم',  artist: 'هنرمند دوم',  src: 'music/song2.mp3', cover: 'covers/song2.jpg' },
+  { id: 'song3', title: 'آهنگ سوم',  artist: 'هنرمند سوم',  src: 'music/song3.mp3', cover: 'covers/song3.jpg' },
+  // مثال: { id: 'song4', title: 'آهنگ چهارم', artist: 'نام خواننده', src: 'music/song4.mp3', cover: 'covers/song4.jpg' },
+];
+
+/* ======================= ابزارها ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+const fa = n => Number(n).toLocaleString('fa-IR');
+const fmt = t => { if (!isFinite(t)) t = 0; const m = Math.floor(t/60), s = Math.floor(t%60); return fa(m) + ':' + (s<10 ? fa(0) : '') + fa(s); };
+let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ======================= ساعت و تاریخ شمسی ======================= */
+const dF = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+const tF = new Intl.DateTimeFormat('fa-IR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+function tick() { const d = new Date(); $('#date').textContent = dF.format(d); $('#time').textContent = tF.format(d); }
+tick(); setInterval(tick, 1000);
+
+/* ======================= لایک‌ها ======================= */
+let likes = new Set(); try { likes = new Set(JSON.parse(store.get('nexushub-likes', '[]'))); } catch (e) {}
+const saveLikes = () => store.set('nexushub-likes', JSON.stringify([...likes]));
+function paintLikes() {
+  document.querySelectorAll('[data-like]').forEach(b => { const on = likes.has(b.dataset.like); b.setAttribute('aria-pressed', on); b.textContent = on ? '♥' : '♡'; });
+  const cur = SONGS[idx]; const ml = $('#ml'); const on = cur && likes.has('s:' + cur.id); ml.setAttribute('aria-pressed', !!on); ml.textContent = on ? '♥' : '♡';
+}
+
+/* ======================= رندر کارت‌ها ======================= */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+const reveal = el => io ? io.observe(el) : el.classList.add('in');
+
+function renderVideos(q = '') {
+  const list = VIDEOS.filter(v => norm(v.title).includes(norm(q)));
+  $('#vg').innerHTML = list.map(v => `
+    <article class="card rv">
+      <button class="vthumb" data-open="${esc(v.id)}" aria-label="پخش ${esc(v.title)}">
+        ${v.cover ? `<img src="${esc(v.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="pl">▶</span>
+      </button>
+      <div class="meta"><h3>${esc(v.title)}</h3><button class="like" data-like="v:${esc(v.id)}" aria-label="پسندیدن">♡</button></div>
+    </article>`).join('');
+  $('#ve').hidden = list.length > 0;
+  document.querySelectorAll('#vg .rv').forEach(reveal); paintLikes();
+}
+function renderSongs(q = '') {
+  const list = SONGS.map((s, i) => ({ s, i })).filter(o => norm(o.s.title + ' ' + o.s.artist).includes(norm(q)));
+  $('#sl').innerHTML = list.map(({ s, i }) => `
+    <div class="card song rv ${i === idx ? 'on' : ''}">
+      <div class="sc">${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+      <div class="info"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div>
+      <button class="like" data-like="s:${esc(s.id)}" aria-label="پسندیدن">♡</button>
+      <button class="sp" data-song="${i}" aria-label="پخش ${esc(s.title)}">${i === idx && !au.paused ? '❚❚' : '▶'}</button>
+    </div>`).join('');
+  $('#se').hidden = list.length > 0;
+  document.querySelectorAll('#sl .rv').forEach(reveal); paintLikes();
+}
+document.querySelectorAll('h2.rv').forEach(reveal);
+
+/* ======================= پخش‌کننده موسیقی ======================= */
+const au = $('#au'); let idx = 0, tried = false;
+au.volume = .8;
+function loadTrack(i, play) {
+  if (!SONGS.length) return;
+  idx = (i + SONGS.length) % SONGS.length; const s = SONGS[idx];
+  au.src = s.src; $('#mt').textContent = s.title; $('#ma').textContent = s.artist;
+  $('#disc').innerHTML = s.cover ? `<img src="${esc(s.cover)}" alt="" onerror="this.remove()">` : '';
+  $('#ms').value = 0; $('#mc').textContent = fmt(0); $('#md').textContent = fmt(0);
+  if (play) { tried = true; au.play().catch(() => {}); }
+  syncUI();
+}
+function syncUI() {
+  const p = !au.paused; $('#pp').textContent = p ? '❚❚' : '▶'; $('#disc').classList.toggle('on', p);
+  renderSongs($('#q').value); paintLikes();
+}
+function togglePlay() { tried = true; if (au.paused) { if (!au.src) loadTrack(idx, false); au.play().catch(() => toast('فایل آهنگ پیدا نشد. مسیر آن را در آرایه SONGS بررسی کنید.')); } else au.pause(); }
+$('#pp').onclick = togglePlay;
+$('#nx').onclick = () => loadTrack(idx + 1, true);
+$('#pv').onclick = () => (au.currentTime > 4 ? (au.currentTime = 0) : loadTrack(idx - 1, true));
+$('#mv').oninput = e => au.volume = e.target.value;
+$('#ms').oninput = e => { if (au.duration) au.currentTime = au.duration * e.target.value / 1000; };
+$('#ml').onclick = () => toggleLike('s:' + SONGS[idx].id);
+au.addEventListener('play', syncUI); au.addEventListener('pause', syncUI);
+au.addEventListener('ended', () => loadTrack(idx + 1, true));
+au.addEventListener('error', () => { if (tried && au.getAttribute('src')) toast('فایل آهنگ پیدا نشد: ' + au.getAttribute('src')); });
+au.addEventListener('loadedmetadata', () => $('#md').textContent = fmt(au.duration));
+au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (au.duration) $('#ms').value = au.currentTime / au.duration * 1000; });
+
+/* ======================= پخش‌کننده ویدیو (مودال) ======================= */
+const vm = $('#vm'), vv = $('#vv');
+function openVideo(id) {
+  const v = VIDEOS.find(x => x.id === id); if (!v) return;
+  au.pause(); vv.src = v.src; $('#vt').textContent = v.title; vm.hidden = false; document.body.style.overflow = 'hidden';
+  vv.play().catch(() => {}); $('#vx').focus();
+}
+function closeVideo() { vv.pause(); vv.removeAttribute('src'); vv.load(); vm.hidden = true; document.body.style.overflow = ''; $('#vs').value = 0; $('#vtm').textContent = fmt(0) + ' / ' + fmt(0); }
+const vTog = () => vv.paused ? vv.play().catch(() => {}) : vv.pause();
+$('#vx').onclick = closeVideo; $('#vp').onclick = vTog; vv.onclick = vTog;
+vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
+$('#vvol').oninput = e => vv.volume = e.target.value;
+$('#vs').oninput = e => { if (vv.duration) vv.currentTime = vv.duration * e.target.value / 1000; };
+$('#vf').onclick = () => { const b = document.querySelector('.vbox'); document.fullscreenElement ? document.exitFullscreen() : (b.requestFullscreen && b.requestFullscreen()); };
+vv.addEventListener('play', () => $('#vp').textContent = '❚❚'); vv.addEventListener('pause', () => $('#vp').textContent = '▶');
+vv.addEventListener('timeupdate', () => { if (vv.duration) $('#vs').value = vv.currentTime / vv.duration * 1000; $('#vtm').textContent = fmt(vv.currentTime) + ' / ' + fmt(vv.duration); });
+vv.addEventListener('error', () => { if (vv.getAttribute('src')) toast('فایل ویدیو پیدا نشد: ' + vv.getAttribute('src')); });
+document.addEventListener('keydown', e => {
+  if (vm.hidden) return;
+  if (e.key === 'Escape') closeVideo();
+  else if (e.key === ' ' && !['INPUT', 'BUTTON'].includes(document.activeElement.tagName)) { e.preventDefault(); vTog(); }
 });
 
-function tictactoe(box) {
-  box.innerHTML = '<div class="msg" id="tm">نوبت شما (X)</div><div class="bd" id="tb"></div><button class="btn" id="tr">شروع دوباره</button>';
-  const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  let s, over;
-  const win = p => L.some(l => l.every(i => s[i] === p));
-  const board = document.getElementById("tb"), msg = document.getElementById("tm");
-  function draw() {
-    board.innerHTML = "";
-    s.forEach((v, i) => {
-      const c = document.createElement("button");
-      c.className = "cell" + (v === "O" ? " o" : ""); c.textContent = v;
-      c.onclick = () => play(i); board.appendChild(c);
-    });
-  }
-  function reset() { s = Array(9).fill(""); over = false; msg.textContent = "نوبت شما (X)"; draw(); }
-  function end() {
-    if (win("X")) { msg.textContent = "شما بردید! 🎉"; return over = true; }
-    if (win("O")) { msg.textContent = "رایانه برد."; return over = true; }
-    if (s.every(Boolean)) { msg.textContent = "مساوی شد."; return over = true; }
-    return false;
-  }
-  function play(i) {
-    if (over || s[i]) return;
-    s[i] = "X"; if (end()) return draw();
-    const free = s.map((v, k) => v ? -1 : k).filter(k => k >= 0);
-    let m = free.find(k => { s[k] = "O"; const w = win("O"); s[k] = ""; return w; });
-    if (m === undefined) m = free.find(k => { s[k] = "X"; const w = win("X"); s[k] = ""; return w; });
-    if (m === undefined) m = free.includes(4) ? 4 : free[Math.floor(Math.random() * free.length)];
-    s[m] = "O"; end(); draw();
-  }
-  document.getElementById("tr").onclick = reset; reset();
-}
+/* ======================= کلیک‌ها (لایک / پخش) ======================= */
+function toggleLike(k) { likes.has(k) ? likes.delete(k) : likes.add(k); saveLikes(); paintLikes(); }
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-like]'); if (l) return toggleLike(l.dataset.like);
+  const o = e.target.closest('[data-open]'); if (o) return openVideo(o.dataset.open);
+  const s = e.target.closest('[data-song]'); if (s) { const i = +s.dataset.song; i === idx && au.src ? togglePlay() : loadTrack(i, true); }
+});
 
-function guess(box) {
-  box.innerHTML = '<div class="msg" id="gm">عددی بین ۱ تا ۱۰۰ حدس بزنید</div><input type="number" id="gi" min="1" max="100"> <button class="btn" id="gb">حدس</button>';
-  let n = 1 + Math.floor(Math.random() * 100), t = 0;
-  const m = document.getElementById("gm"), inp = document.getElementById("gi");
-  document.getElementById("gb").onclick = () => {
-    const v = parseInt(inp.value, 10);
-    if (isNaN(v) || v < 1 || v > 100) { m.textContent = "یک عدد معتبر بین ۱ تا ۱۰۰ وارد کنید."; return; }
-    t++;
-    if (v === n) { m.textContent = `درست بود! در ${t} حدس پیدا کردید 🎉`; n = 1 + Math.floor(Math.random() * 100); t = 0; }
-    else m.textContent = v < n ? "بزرگ‌تر است ⬆" : "کوچک‌تر است ⬇";
-    inp.value = "";
-  };
-}
+/* ======================= جستجو ======================= */
+$('#q').addEventListener('input', e => { renderVideos(e.target.value); renderSongs(e.target.value); });
 
-function memory(box) {
-  box.innerHTML = '<div class="msg" id="mm">جفت‌ها را پیدا کنید</div><div class="bd mem" id="mb"></div><button class="btn" id="mr">شروع دوباره</button>';
-  const icons = ["🍎","🚀","🎧","🌙","⚡","🔥","💎","🎲"];
-  const board = document.getElementById("mb"), msg = document.getElementById("mm");
-  let open = [], lock = false, found = 0;
-  function reset() {
-    const deck = [...icons, ...icons].sort(() => Math.random() - .5);
-    board.innerHTML = ""; open = []; lock = false; found = 0; msg.textContent = "جفت‌ها را پیدا کنید";
-    deck.forEach(ic => {
-      const c = document.createElement("button");
-      c.className = "cell"; c.dataset.i = ic; c.textContent = "?";
-      c.onclick = () => flip(c); board.appendChild(c);
-    });
-  }
-  function flip(c) {
-    if (lock || c.dataset.done || open.includes(c)) return;
-    c.textContent = c.dataset.i; open.push(c);
-    if (open.length < 2) return;
-    const [a, b] = open;
-    if (a.dataset.i === b.dataset.i) {
-      a.dataset.done = b.dataset.done = "1"; open = []; found++;
-      if (found === icons.length) msg.textContent = "عالی بود! همه جفت‌ها پیدا شد 🎉";
+/* ======================= تم‌ها و ذرات پس‌زمینه ======================= */
+const TEXT = {
+  sad: ['به دنیای افسانه‌ای خوش آمدید', 'باران آرام می‌بارد و خاطره‌ها یکی‌یکی بیدار می‌شوند. بنشینید، گوش بدهید و بگذارید دل سبک شود.'],
+  horror: ['به دنیای افسانه‌ای خوش آمدید', 'چراغ‌ها کم‌سو می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.'],
+  classic: ['به دنیای افسانه‌ای خوش آمدید', 'مثل ورق زدن آلبومی قدیمی، میان تصویرها و آهنگ‌هایی که بوی روزهای گذشته می‌دهند قدم بزنید.']
+};
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], mode = 'sad', W, H;
+const R = (a, b) => a + Math.random() * (b - a);
+function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+function seed() {
+  const n = mode === 'sad' ? 130 : mode === 'horror' ? 60 : 45;
+  parts = Array.from({ length: n }, () => ({ x: R(0, W), y: R(0, H), l: R(10, 24), v: R(2, 5), s: R(1, 3), a: R(.2, .6), d: R(-.4, .4) }));
+}
+function draw() {
+  cx.clearRect(0, 0, W, H);
+  for (const p of parts) {
+    if (mode === 'sad') {
+      cx.strokeStyle = `rgba(150,180,230,${p.a * .6})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - 2, p.y + p.l); cx.stroke();
+      p.y += p.v * .7; p.x -= .3; if (p.y > H) { p.y = -p.l; p.x = R(0, W); }
+    } else if (mode === 'horror') {
+      cx.fillStyle = `rgba(220,20,30,${p.a})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill();
+      p.y -= p.v * .25; p.x += p.d; if (p.y < -5) { p.y = H + 5; p.x = R(0, W); }
     } else {
-      lock = true;
-      setTimeout(() => { a.textContent = b.textContent = "?"; open = []; lock = false; }, 700);
+      cx.fillStyle = `rgba(140,95,40,${p.a * .5})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill();
+      p.y += p.v * .08; p.x += p.d * .4; if (p.y > H) { p.y = -5; p.x = R(0, W); }
     }
   }
-  document.getElementById("mr").onclick = reset; reset();
+  requestAnimationFrame(draw);
 }
+function setTheme(t) {
+  mode = t; document.documentElement.dataset.theme = t; store.set('nexushub-theme', t);
+  document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $('#ttl').textContent = TEXT[t][0]; $('#ttl').dataset.text = TEXT[t][0]; $('#sub').textContent = TEXT[t][1]; seed();
+}
+document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+addEventListener('resize', () => { size(); seed(); }); size();
 
-function snake(box) {
-  box.innerHTML = '<div class="msg" id="sm">امتیاز: ۰</div><canvas id="snk" width="300" height="300"></canvas><div class="pad"><span></span><button class="btn" data-d="U">▲</button><span></span><button class="btn" data-d="L">◀</button><button class="btn" data-d="D">▼</button><button class="btn" data-d="R">▶</button></div>';
-  const cv = document.getElementById("snk"), x = cv.getContext("2d"), N = 15, S = 20;
-  const msg = document.getElementById("sm");
-  const V = {U:[0,-1], D:[0,1], L:[-1,0], R:[1,0]};
-  let body, dir, nd, food, score, timer;
-  function place() {
-    do { food = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; }
-    while (body.some(p => p.x === food.x && p.y === food.y));
-  }
-  function start() {
-    clearInterval(timer);
-    body = [{x: 7, y: 7}, {x: 6, y: 7}]; dir = nd = "R"; score = 0;
-    msg.textContent = "امتیاز: ۰"; place();
-    timer = setInterval(tick, 140);
-  }
-  function turn(d) {
-    const o = {U:"D", D:"U", L:"R", R:"L"};
-    if (o[d] !== dir) nd = d;
-  }
-  function tick() {
-    dir = nd;
-    const h = {x: body[0].x + V[dir][0], y: body[0].y + V[dir][1]};
-    if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || body.some(p => p.x === h.x && p.y === h.y)) {
-      clearInterval(timer); msg.textContent = `باختید! امتیاز: ${score} — دکمه جهت برای شروع دوباره`;
-      beep(200, .25); armed = true; return;
-    }
-    body.unshift(h);
-    if (h.x === food.x && h.y === food.y) { score++; msg.textContent = "امتیاز: " + score; beep(900, .06); place(); }
-    else body.pop();
-    x.fillStyle = "#05040c"; x.fillRect(0, 0, 300, 300);
-    x.fillStyle = "#ff3ea5"; x.fillRect(food.x * S + 2, food.y * S + 2, S - 4, S - 4);
-    x.fillStyle = "#22e4ff"; body.forEach(p => x.fillRect(p.x * S + 1, p.y * S + 1, S - 2, S - 2));
-  }
-  let armed = false;
-  function input(d) { if (armed) { armed = false; start(); } turn(d); }
-  const keys = {ArrowUp:"U", ArrowDown:"D", ArrowLeft:"L", ArrowRight:"R"};
-  const onKey = e => { if (keys[e.key]) { e.preventDefault(); input(keys[e.key]); } };
-  document.addEventListener("keydown", onKey);
-  box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => input(b.dataset.d));
-  cleanup = () => { clearInterval(timer); document.removeEventListener("keydown", onKey); };
-  start();
-}
+/* ======================= شروع ======================= */
+renderVideos(); loadTrack(0, false);
+const saved = store.get('nexushub-theme', 'sad'); setTheme(TEXT[saved] ? saved : 'sad');
+draw();
 </script>
 </body>
 </html>
