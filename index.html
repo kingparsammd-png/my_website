@@ -6,146 +6,186 @@
 <title>نکسوس‌هاب | NexusHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Noto+Naskh+Arabic:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-/* ============ تم‌ها: همه رنگ‌ها و فونت‌ها اینجا تعریف می‌شوند ============ */
+/* ============ تم‌ها ============ */
 :root,[data-theme="sad"]{
-  --bg:#0a111f;--bg2:#16223b;--surface:rgba(28,40,66,.55);--text:#cfd9ee;--muted:#8393b3;
-  --accent:#7a9cd6;--accent2:#4d6fa8;--border:rgba(122,156,214,.22);--shadow:0 10px 40px rgba(0,0,0,.45);
-  --fh:'Vazirmatn',sans-serif;--fb:'Vazirmatn',sans-serif;--r:20px;--bw:1px;--bs:solid;--dur:.9s;--hw:300;
+  --bg:#04060b;--bg2:#0d1526;--surface:rgba(12,19,34,.78);--text:#aebbd2;--muted:#667694;
+  --accent:#5f7fb0;--accent2:#27395a;--border:rgba(95,127,176,.24);--glow:rgba(95,127,176,.5);
+  --shadow:0 12px 40px rgba(0,0,0,.65);--ts:0 2px 14px rgba(0,0,0,.9);
+  --fh:'Vazirmatn',sans-serif;--r:18px;--hw:300;--dur:1s;--img:blur(1.3px) brightness(.62) saturate(.4);
 }
 [data-theme="horror"]{
-  --bg:#030000;--bg2:#1a0003;--surface:rgba(22,0,2,.75);--text:#ead9d5;--muted:#a37b76;
-  --accent:#d00f1f;--accent2:#7a0610;--border:rgba(208,15,31,.35);--shadow:0 0 30px rgba(208,15,31,.25),0 12px 40px #000;
-  --fh:'Lalezar','Vazirmatn',sans-serif;--fb:'Vazirmatn',sans-serif;--r:3px;--bw:1px;--bs:solid;--dur:.25s;--hw:400;
-}
-[data-theme="classic"]{
-  --bg:#efe3c8;--bg2:#dccba5;--surface:rgba(255,249,234,.75);--text:#3a2a1a;--muted:#7b6650;
-  --accent:#8a5524;--accent2:#b98445;--border:#a98a5a;--shadow:0 6px 18px rgba(80,55,20,.25);
-  --fh:'Noto Naskh Arabic',serif;--fb:'Noto Naskh Arabic',serif;--r:4px;--bw:3px;--bs:double;--dur:.6s;--hw:700;
+  --bg:#000;--bg2:#190003;--surface:rgba(12,0,1,.86);--text:#e2cfcb;--muted:#946a66;
+  --accent:#c70f1e;--accent2:#5e050c;--border:rgba(199,15,30,.42);--glow:rgba(199,15,30,.65);
+  --shadow:0 0 30px rgba(120,0,10,.35),0 12px 40px #000;--ts:0 0 14px #5a0000,0 3px 8px #000;
+  --fh:'Lalezar','Vazirmatn',sans-serif;--r:3px;--hw:400;--dur:.5s;--img:brightness(.55) contrast(1.15) saturate(.7) sepia(.3) hue-rotate(-20deg);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{font-family:var(--fb);color:var(--text);min-height:100vh;padding-bottom:130px;line-height:1.9;
-  background:radial-gradient(circle at 80% 0%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;
-  transition:background-color var(--dur),color var(--dur);overflow-x:hidden}
-button,input{font-family:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:'Vazirmatn',sans-serif;color:var(--text);min-height:100vh;padding-bottom:140px;line-height:1.9;text-shadow:var(--ts);
+  background:radial-gradient(circle at 80% 0%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;transition:background-color var(--dur),color var(--dur);overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-shadow:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main,header,footer{position:relative;z-index:1}
+header,main,footer{position:relative;z-index:2}
 .wrap{max-width:1150px;margin:0 auto;padding:0 18px}
+.desktop .wrap{max-width:1320px}
+/* حاشیه تیره (ویگنت) غمگین و ضربان قلب ترسناک */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity var(--dur)}
+[data-theme="sad"] body::before{opacity:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,5,.85) 100%)}
+[data-theme="horror"] body::before{opacity:1;background:radial-gradient(ellipse at center,transparent 30%,#000 100%)}
+[data-theme="horror"] body::after{background:radial-gradient(circle at 50% 55%,rgba(140,0,12,.4),transparent 65%);animation:beat 3s infinite}
+@keyframes beat{0%,40%,100%{opacity:.04}8%{opacity:.85}16%{opacity:.2}26%{opacity:1}}
 
 /* ============ هدر ============ */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-  background:var(--surface);border-bottom:var(--bw) var(--bs) var(--border);transition:all var(--dur)}
-.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;max-width:1150px;margin:auto}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:var(--surface);border-bottom:1px solid var(--border);transition:all var(--dur)}
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 18px;max-width:1320px;margin:auto}
 .brand{font-family:var(--fh);font-size:1.5rem;font-weight:var(--hw);color:var(--accent);letter-spacing:.5px}
 nav{display:flex;gap:4px;flex:1}
-nav a{color:var(--text);text-decoration:none;padding:4px 12px;border-radius:var(--r);transition:.3s}
+nav a{color:var(--text);text-decoration:none;padding:3px 12px;border-radius:var(--r);transition:.3s}
 nav a:hover{background:var(--border);color:var(--accent)}
 .themes{display:flex;gap:6px}
-.themes button{padding:4px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:.85rem;transition:.3s}
+.themes button,#dv{padding:3px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:.85rem;transition:.3s}
 .themes button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.clock{font-size:.82rem;color:var(--muted);text-align:left;line-height:1.4}
-.clock b{display:block;color:var(--text);font-size:1rem;font-weight:600}
-@media(max-width:760px){.clock{width:100%;display:flex;justify-content:space-between;align-items:center}.clock b{display:inline}nav{order:3;width:100%;flex:none;justify-content:center}}
+.clock{font-size:.8rem;color:var(--muted);line-height:1.4}.clock b{display:block;color:var(--text);font-size:1rem;font-weight:600}
 
-/* ============ بخش اصلی ============ */
+/* ============ محتوا ============ */
 .hero{text-align:center;padding:90px 0 50px}
-.hero h1{font-family:var(--fh);font-weight:var(--hw);font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.5;color:var(--text);position:relative;display:inline-block;transition:color var(--dur)}
-.hero p{max-width:620px;margin:14px auto 28px;color:var(--muted);font-size:1.1rem}
-.search{display:flex;max-width:520px;margin:auto;border:var(--bw) var(--bs) var(--border);border-radius:var(--r);background:var(--surface);backdrop-filter:blur(10px);overflow:hidden;box-shadow:var(--shadow)}
+.hero h1{font-family:var(--fh);font-weight:var(--hw);font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.5}
+.desktop .hero h1{font-size:5rem}
+.hero p{max-width:620px;margin:14px auto 28px;color:var(--muted);font-size:1.08rem}
+.search{display:flex;max-width:520px;margin:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);backdrop-filter:blur(10px);overflow:hidden;box-shadow:var(--shadow)}
 .search input{flex:1;background:none;border:0;padding:12px 18px;font-size:1rem;outline:0}
-.search input::placeholder{color:var(--muted)}
-.search span{padding:12px 16px;color:var(--accent)}
-section{padding:40px 0}
-h2{font-family:var(--fh);font-weight:var(--hw);font-size:2rem;color:var(--accent);margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{background:var(--surface);border:var(--bw) var(--bs) var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(8px);transition:background var(--dur),border-color var(--dur),transform .3s}
-.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--accent2),var(--bg2))}
-.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:rgba(0,0,0,.25);transition:.3s}
-.vthumb:hover .pl{background:rgba(0,0,0,.45);font-size:3.1rem}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
-.meta h3{font-size:1.05rem;font-weight:600}
-.like{font-size:1.5rem;color:var(--muted);transition:.25s}
-.like[aria-pressed="true"]{color:#e63950;transform:scale(1.15)}
+.search input::placeholder{color:var(--muted)}.search span{padding:12px 16px;color:var(--accent)}
+section{padding:36px 0}
+h2{font-family:var(--fh);font-weight:var(--hw);font-size:2rem;color:var(--accent);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.desktop .grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(8px);transition:transform .35s,box-shadow .35s,border-color .35s,background var(--dur)}
+@media(hover:hover){.card:hover{transform:scale(1.035);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 30px var(--glow),var(--shadow)}}
+.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent2),var(--bg2))}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--img);transition:filter .5s,transform .5s}
+.vthumb:hover img{filter:none;transform:scale(1.06)}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:rgba(0,0,0,.3);transition:.3s}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}.meta h3{font-size:1.05rem;font-weight:600}
+.like{font-size:1.5rem;color:var(--muted);transition:.25s}.like[aria-pressed="true"]{color:#e63950;transform:scale(1.15)}
 .songs{display:flex;flex-direction:column;gap:12px}
-.song{display:flex;align-items:center;gap:14px;padding:10px 14px}
-.song.on{border-color:var(--accent)}
-.sc{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--accent),var(--bg2));object-fit:cover;overflow:hidden;position:relative}
-.sc img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.song{display:flex;align-items:center;gap:14px;padding:10px 14px}.song.on{border-color:var(--accent);box-shadow:0 0 18px var(--glow)}
+.sc{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--accent),var(--bg2));overflow:hidden;position:relative}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--img)}
 .song .info{flex:1;min-width:0}.song .info b{display:block}.song .info small{color:var(--muted)}
-.sp{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:1rem}
+.sp{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg)}
 .empty{color:var(--muted);padding:20px 0}
 footer{text-align:center;color:var(--muted);padding:30px 18px;font-size:.9rem}
 
-/* ============ مودال ویدیو ============ */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fi .3s}
+/* ============ مودال و پخش‌کننده ویدیو ============ */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:12px;animation:fi .3s}
 .modal[hidden]{display:none}
-.vbox{width:min(960px,100%);background:#000;border:var(--bw) var(--bs) var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);direction:ltr}
-.vtop{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg2);color:var(--text);direction:rtl}
-.vbox video{width:100%;max-height:70vh;display:block;background:#000;cursor:pointer}
-.vctl{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);color:var(--text)}
-.vctl button{font-size:1.2rem;padding:2px 8px}
-.vctl .t{font-size:.8rem;min-width:84px;text-align:center;direction:rtl}
-input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--border);direction:ltr;flex:1;cursor:pointer}
+.vbox{width:min(980px,100%);max-height:96vh;display:flex;flex-direction:column;background:#000;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 0 40px var(--glow)}
+.vtop{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--bg2)}
+#vv{width:100%;flex:1;min-height:0;max-height:70vh;display:block;background:#000;object-fit:contain;cursor:pointer}
+.vbox:fullscreen{max-height:none;border-radius:0;width:100%}.vbox:fullscreen #vv{max-height:none}
+.vbox:-webkit-full-screen{max-height:none;width:100%}.vbox:-webkit-full-screen #vv{max-height:none}
+.vctl{direction:ltr;padding:6px 14px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:2px}
+.bar{position:relative;height:24px;cursor:pointer;touch-action:none;display:flex;align-items:center}
+.tr{position:absolute;left:0;right:0;height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+.tr i{position:absolute;left:0;top:0;bottom:0;width:0}
+#vbf{background:rgba(255,255,255,.18)}#vfl{background:var(--accent)}
+#vth{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--glow);transform:translate(-50%,-50%)}
+.row{display:flex;align-items:center;gap:10px}
+.row button{font-size:1.2rem;padding:2px 8px}
+#vtm{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--text);flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--border);direction:ltr;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent)}
 input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--accent)}
-.vctl .vol{flex:none;width:80px}
+.vol{width:90px}
 
 /* ============ پخش‌کننده موسیقی ============ */
 #mp{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 20px));z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 18px;
-  background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:var(--bw) var(--bs) var(--border);border-radius:var(--r);box-shadow:var(--shadow);transition:background var(--dur),border-color var(--dur)}
-.disc{width:52px;height:52px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--bg2));border:2px solid var(--accent);animation:spin 8s linear infinite;animation-play-state:paused}
-.disc.on{animation-play-state:running}
-.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r);box-shadow:0 0 30px rgba(0,0,0,.6),0 0 0 1px var(--border);transition:background var(--dur)}
+.disc{width:52px;height:52px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--bg2));border:2px solid var(--accent);box-shadow:0 0 16px var(--glow);animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.on{animation-play-state:running}.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .disc::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
-.mi{min-width:110px;flex:1}.mi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--muted)}
+.mi{min-width:100px;flex:1}.mi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--muted)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:26px}
+.eq i{width:4px;height:4px;background:var(--accent);border-radius:2px;transition:height .3s}
+.eq.on i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}.eq i:nth-child(5){animation-delay:-.45s!important}
+@keyframes eq{from{height:4px}to{height:26px}}
 .mc{display:flex;align-items:center;gap:6px;direction:ltr}
 .mc button{font-size:1.1rem;width:38px;height:38px;border-radius:50%}
-.mc .big{background:var(--accent);color:var(--bg);font-size:1.2rem;width:46px;height:46px}
-.mseek{display:flex;align-items:center;gap:8px;flex:2;min-width:200px;font-size:.78rem;color:var(--muted)}
-.mvol{display:flex;align-items:center;gap:6px}.mvol input{width:80px;flex:none}
-@media(max-width:700px){.mseek{order:5;flex-basis:100%}.mvol{display:none}}
+.mc .big{background:var(--accent);color:var(--bg);font-size:1.2rem;width:46px;height:46px;box-shadow:0 0 16px var(--glow)}
+.mseek{display:flex;align-items:center;gap:8px;flex:2;min-width:200px;font-size:.78rem;color:var(--muted)}.mseek input{flex:1}
+.mvol{display:flex;align-items:center;gap:6px}.mvol input{width:80px}
 
-#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:200;background:var(--accent);color:var(--bg);padding:8px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.4s}
+/* ============ مخصوص موبایل / صفحه کوچک ============ */
+.compact{padding-bottom:104px}
+.compact .hbar{padding:8px 12px;gap:4px 10px}
+.compact .brand{font-size:1.25rem}
+.compact .themes{margin-inline-start:auto}
+.compact .themes button,.compact #dv{padding:2px 9px;font-size:.78rem}
+.compact nav{order:3;width:100%;flex:none;justify-content:space-between;overflow-x:auto}
+.compact nav a{padding:2px 10px;font-size:.9rem;white-space:nowrap}
+.compact .clock{order:4;width:100%;display:flex;justify-content:space-between;font-size:.72rem}.compact .clock b{display:inline;font-size:.8rem}
+.compact .wrap{padding:0 12px}
+.compact .hero{padding:44px 0 28px}.compact .hero h1{font-size:1.9rem}.compact .hero p{font-size:.95rem}
+.compact h2{font-size:1.5rem}
+.compact .grid{grid-template-columns:1fr;gap:14px}
+.compact .song{padding:8px 10px;gap:10px}.compact .sc{width:44px;height:44px}
+.compact #mp{bottom:6px;width:calc(100% - 12px);padding:7px 10px 6px;gap:4px 8px;border-radius:14px}
+.compact .disc{width:38px;height:38px}
+.compact .mi b{font-size:.85rem}.compact .mi small{font-size:.72rem}
+.compact #pv,.compact .eq,.compact .mvol,.compact .mseek span{display:none}
+.compact .mc button{width:34px;height:34px}.compact .mc .big{width:40px;height:40px}
+.compact .mseek{order:5;flex-basis:100%;min-width:0;margin-top:-2px}
+.compact .mseek input{height:3px}
+.compact .vol{width:60px}
+
+/* ============ مقدمه و انتخاب نسخه ============ */
+#intro{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity 1s,visibility 1s}
+#intro.out{opacity:0;visibility:hidden}
+.il{font-family:var(--fh);font-size:2.6rem;letter-spacing:8px;color:var(--accent);animation:ilf 1.8s ease both;text-shadow:0 0 24px var(--glow)}
+.ib{width:200px;height:2px;background:var(--border);overflow:hidden}
+.ib i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:ibf 1.9s ease forwards}
+@keyframes ilf{from{opacity:0;letter-spacing:22px;filter:blur(8px)}}
+@keyframes ibf{to{transform:scaleX(1)}}
+#choice{position:fixed;inset:0;z-index:250;background:radial-gradient(circle at 50% 30%,var(--bg2),#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px;text-align:center;animation:fi .8s}
+#choice[hidden]{display:none}
+#choice h2{margin:0;font-size:2rem}
+.opts{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.opts button{width:170px;padding:26px 10px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);font-size:1.15rem;transition:.35s}
+.opts button span{display:block;font-size:2.6rem}
+.opts button:hover{transform:scale(1.06);border-color:var(--accent);box-shadow:0 0 30px var(--glow)}
+#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:400;background:var(--accent);color:var(--bg);padding:8px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.4s;max-width:90%;text-align:center}
 #toast.show{opacity:1}
-
-/* ============ انیمیشن‌ها ============ */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fi{from{opacity:0}}
-[data-theme="sad"] .hero h1{animation:sadfade 6s ease-in-out infinite alternate}
-@keyframes sadfade{from{opacity:.72}to{opacity:1}}
-/* افکت گلیچ فقط در حالت ترسناک */
-[data-theme="horror"] .hero h1::before,[data-theme="horror"] .hero h1::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
-[data-theme="horror"] .hero h1::before{color:#ff1a2b;animation:gl1 2.6s infinite steps(1);clip-path:inset(0 0 55% 0)}
-[data-theme="horror"] .hero h1::after{color:#0ff;opacity:.55;animation:gl2 3.1s infinite steps(1);clip-path:inset(55% 0 0 0)}
-@keyframes gl1{0%,88%,100%{transform:none}90%{transform:translate(-5px,2px)}94%{transform:translate(4px,-2px)}}
-@keyframes gl2{0%,80%,100%{transform:none}83%{transform:translate(5px,-1px)}87%{transform:translate(-4px,2px)}}
-[data-theme="horror"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:#000;opacity:0;animation:flick 7s infinite}
-@keyframes flick{0%,92%,100%{opacity:0}93%{opacity:.55}94%{opacity:0}96%{opacity:.7}97%{opacity:0}}
-[data-theme="horror"] .card:hover{box-shadow:0 0 35px rgba(208,15,31,.55),0 14px 50px #000}
-[data-theme="classic"] body{background-image:radial-gradient(circle at 50% 0%,rgba(255,255,255,.4),transparent 55%),repeating-linear-gradient(0deg,rgba(120,90,40,.04) 0 2px,transparent 2px 5px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fi{from{opacity:0}}
+[data-theme="sad"] .hero h1{animation:sadf 6s ease-in-out infinite alternate}@keyframes sadf{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 
+<div id="intro"><div class="il">NexusHub</div><div class="ib"><i></i></div></div>
+
+<div id="choice" hidden>
+  <h2>نسخه موبایل یا دسکتاپ؟</h2>
+  <div class="opts">
+    <button data-d="mobile"><span>📱</span>موبایل</button>
+    <button data-d="desktop"><span>🖥</span>دسکتاپ</button>
+  </div>
+</div>
+
 <header>
   <div class="hbar">
     <div class="brand">NexusHub</div>
-    <nav>
-      <a href="#home">خانه</a><a href="#videos">ویدیوها</a><a href="#music">موسیقی</a>
-    </nav>
+    <nav><a href="#home">خانه</a><a href="#videos">ویدیوها</a><a href="#music">موسیقی</a></nav>
     <div class="themes" role="group" aria-label="انتخاب حالت">
       <button data-t="sad" aria-pressed="true">🌧 غمگین</button>
       <button data-t="horror" aria-pressed="false">🩸 ترسناک</button>
-      <button data-t="classic" aria-pressed="false">📜 کلاسیک</button>
+      <button id="dv" aria-label="تغییر نسخه موبایل/دسکتاپ">📱/🖥</button>
     </div>
     <div class="clock"><span id="date"></span><b id="time"></b></div>
   </div>
@@ -153,40 +193,39 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 
 <main class="wrap">
   <div class="hero" id="home">
-    <h1 id="ttl" data-text="به دنیای افسانه‌ای خوش آمدید">به دنیای افسانه‌ای خوش آمدید</h1>
+    <h1 id="ttl">به دنیای افسانه‌ای خوش آمدید</h1>
     <p id="sub"></p>
     <div class="search"><input id="q" type="search" placeholder="جستجو در ویدیوها و آهنگ‌ها..." aria-label="جستجو"><span>🔍</span></div>
   </div>
-
   <section id="videos"><h2 class="rv">ویدیوها</h2><div class="grid" id="vg"></div><p class="empty" id="ve" hidden>ویدیویی با این نام پیدا نشد.</p></section>
   <section id="music"><h2 class="rv">موسیقی</h2><div class="songs" id="sl"></div><p class="empty" id="se" hidden>آهنگی با این نام پیدا نشد.</p></section>
 </main>
-<footer>ساخته‌شده با ♥ برای شب‌های بلند و خاطره‌های دور — NexusHub</footer>
+<footer>ساخته‌شده برای شب‌های بلند و خاطره‌های دور — NexusHub</footer>
 
-<!-- مودال ویدیو -->
 <div class="modal" id="vm" hidden role="dialog" aria-modal="true" aria-label="پخش ویدیو">
-  <div class="vbox">
+  <div class="vbox" id="vbox">
     <div class="vtop"><b id="vt"></b><button id="vx" aria-label="بستن" style="font-size:1.4rem">✕</button></div>
-    <video id="vv" playsinline></video>
+    <video id="vv" playsinline preload="auto"></video>
     <div class="vctl">
-      <button id="vp" aria-label="پخش/توقف">▶</button>
-      <input type="range" id="vs" min="0" max="1000" value="0" aria-label="جلو و عقب">
-      <span class="t" id="vtm">۰:۰۰ / ۰:۰۰</span>
-      <span aria-hidden="true">🔊</span><input type="range" class="vol" id="vvol" min="0" max="1" step=".05" value="1" aria-label="صدا">
-      <button id="vf" aria-label="تمام‌صفحه">⛶</button>
+      <div class="bar" id="vbar" role="slider" aria-label="نوار زمان" tabindex="0">
+        <div class="tr"><i id="vbf"></i><i id="vfl"></i></div><div id="vth"></div>
+      </div>
+      <div class="row">
+        <button id="vp" aria-label="پخش/توقف">▶</button>
+        <span id="vtm">00:00 / 00:00</span>
+        <button id="vmu" aria-label="قطع صدا">🔊</button>
+        <input type="range" class="vol" id="vvol" min="0" max="1" step=".05" value="1" aria-label="صدا">
+        <button id="vf" aria-label="تمام‌صفحه">⛶</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- پخش‌کننده شناور -->
 <div id="mp">
   <div class="disc" id="disc"></div>
   <div class="mi"><b id="mt">—</b><small id="ma"></small></div>
-  <div class="mc">
-    <button id="pv" aria-label="قبلی">⏮</button>
-    <button id="pp" class="big" aria-label="پخش/توقف">▶</button>
-    <button id="nx" aria-label="بعدی">⏭</button>
-  </div>
+  <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="mc"><button id="pv" aria-label="قبلی">⏮</button><button id="pp" class="big" aria-label="پخش/توقف">▶</button><button id="nx" aria-label="بعدی">⏭</button></div>
   <button class="like" id="ml" aria-label="پسندیدن">♡</button>
   <div class="mseek"><span id="mc">۰:۰۰</span><input type="range" id="ms" min="0" max="1000" value="0" aria-label="جلو و عقب آهنگ"><span id="md">۰:۰۰</span></div>
   <div class="mvol"><span aria-hidden="true">🔊</span><input type="range" id="mv" min="0" max="1" step=".05" value=".8" aria-label="صدا"></div>
@@ -222,8 +261,10 @@ const SONGS = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
-const fa = n => Number(n).toLocaleString('fa-IR');
-const fmt = t => { if (!isFinite(t)) t = 0; const m = Math.floor(t/60), s = Math.floor(t%60); return fa(m) + ':' + (s<10 ? fa(0) : '') + fa(s); };
+const fd = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const p2 = n => String(n).padStart(2, '0');
+// تبدیل ثانیه به متن زمان؛ اگر مقدار نامعتبر باشد صفر نشان می‌دهد
+function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return fd((h ? h + ':' : '') + p2(m) + ':' + p2(s)); }
 let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -235,45 +276,40 @@ tick(); setInterval(tick, 1000);
 
 /* ======================= لایک‌ها ======================= */
 let likes = new Set(); try { likes = new Set(JSON.parse(store.get('nexushub-likes', '[]'))); } catch (e) {}
-const saveLikes = () => store.set('nexushub-likes', JSON.stringify([...likes]));
 function paintLikes() {
   document.querySelectorAll('[data-like]').forEach(b => { const on = likes.has(b.dataset.like); b.setAttribute('aria-pressed', on); b.textContent = on ? '♥' : '♡'; });
-  const cur = SONGS[idx]; const ml = $('#ml'); const on = cur && likes.has('s:' + cur.id); ml.setAttribute('aria-pressed', !!on); ml.textContent = on ? '♥' : '♡';
+  const on = SONGS[idx] && likes.has('s:' + SONGS[idx].id); $('#ml').setAttribute('aria-pressed', !!on); $('#ml').textContent = on ? '♥' : '♡';
 }
+function toggleLike(k) { likes.has(k) ? likes.delete(k) : likes.add(k); store.set('nexushub-likes', JSON.stringify([...likes])); paintLikes(); }
 
 /* ======================= رندر کارت‌ها ======================= */
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 }) : null;
 const reveal = el => io ? io.observe(el) : el.classList.add('in');
-
 function renderVideos(q = '') {
   const list = VIDEOS.filter(v => norm(v.title).includes(norm(q)));
   $('#vg').innerHTML = list.map(v => `
     <article class="card rv">
-      <button class="vthumb" data-open="${esc(v.id)}" aria-label="پخش ${esc(v.title)}">
-        ${v.cover ? `<img src="${esc(v.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="pl">▶</span>
-      </button>
+      <button class="vthumb" data-open="${esc(v.id)}" aria-label="پخش ${esc(v.title)}">${v.cover ? `<img src="${esc(v.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="pl">▶</span></button>
       <div class="meta"><h3>${esc(v.title)}</h3><button class="like" data-like="v:${esc(v.id)}" aria-label="پسندیدن">♡</button></div>
     </article>`).join('');
-  $('#ve').hidden = list.length > 0;
-  document.querySelectorAll('#vg .rv').forEach(reveal); paintLikes();
+  $('#ve').hidden = list.length > 0; document.querySelectorAll('#vg .rv').forEach(reveal); paintLikes();
 }
 function renderSongs(q = '') {
   const list = SONGS.map((s, i) => ({ s, i })).filter(o => norm(o.s.title + ' ' + o.s.artist).includes(norm(q)));
   $('#sl').innerHTML = list.map(({ s, i }) => `
-    <div class="card song rv ${i === idx ? 'on' : ''}">
+    <div class="card song rv" data-i="${i}">
       <div class="sc">${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
       <div class="info"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div>
       <button class="like" data-like="s:${esc(s.id)}" aria-label="پسندیدن">♡</button>
-      <button class="sp" data-song="${i}" aria-label="پخش ${esc(s.title)}">${i === idx && !au.paused ? '❚❚' : '▶'}</button>
+      <button class="sp" data-song="${i}" aria-label="پخش ${esc(s.title)}">▶</button>
     </div>`).join('');
-  $('#se').hidden = list.length > 0;
-  document.querySelectorAll('#sl .rv').forEach(reveal); paintLikes();
+  $('#se').hidden = list.length > 0; document.querySelectorAll('#sl .rv').forEach(reveal); paintLikes(); markSongs();
 }
+function markSongs() { document.querySelectorAll('.song').forEach(el => { const i = +el.dataset.i; el.classList.toggle('on', i === idx); el.querySelector('.sp').textContent = (i === idx && !au.paused) ? '❚❚' : '▶'; }); }
 document.querySelectorAll('h2.rv').forEach(reveal);
 
 /* ======================= پخش‌کننده موسیقی ======================= */
-const au = $('#au'); let idx = 0, tried = false;
-au.volume = .8;
+const au = $('#au'); let idx = 0, tried = false; au.volume = .8;
 function loadTrack(i, play) {
   if (!SONGS.length) return;
   idx = (i + SONGS.length) % SONGS.length; const s = SONGS[idx];
@@ -283,98 +319,130 @@ function loadTrack(i, play) {
   if (play) { tried = true; au.play().catch(() => {}); }
   syncUI();
 }
-function syncUI() {
-  const p = !au.paused; $('#pp').textContent = p ? '❚❚' : '▶'; $('#disc').classList.toggle('on', p);
-  renderSongs($('#q').value); paintLikes();
-}
+function syncUI() { const p = !au.paused; $('#pp').textContent = p ? '❚❚' : '▶'; $('#disc').classList.toggle('on', p); $('#eq').classList.toggle('on', p); markSongs(); paintLikes(); }
 function togglePlay() { tried = true; if (au.paused) { if (!au.src) loadTrack(idx, false); au.play().catch(() => toast('فایل آهنگ پیدا نشد. مسیر آن را در آرایه SONGS بررسی کنید.')); } else au.pause(); }
 $('#pp').onclick = togglePlay;
 $('#nx').onclick = () => loadTrack(idx + 1, true);
 $('#pv').onclick = () => (au.currentTime > 4 ? (au.currentTime = 0) : loadTrack(idx - 1, true));
 $('#mv').oninput = e => au.volume = e.target.value;
-$('#ms').oninput = e => { if (au.duration) au.currentTime = au.duration * e.target.value / 1000; };
+$('#ms').oninput = e => { if (isFinite(au.duration)) au.currentTime = au.duration * e.target.value / 1000; };
 $('#ml').onclick = () => toggleLike('s:' + SONGS[idx].id);
 au.addEventListener('play', syncUI); au.addEventListener('pause', syncUI);
 au.addEventListener('ended', () => loadTrack(idx + 1, true));
 au.addEventListener('error', () => { if (tried && au.getAttribute('src')) toast('فایل آهنگ پیدا نشد: ' + au.getAttribute('src')); });
 au.addEventListener('loadedmetadata', () => $('#md').textContent = fmt(au.duration));
-au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (au.duration) $('#ms').value = au.currentTime / au.duration * 1000; });
+au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (isFinite(au.duration) && au.duration > 0) $('#ms').value = au.currentTime / au.duration * 1000; });
 
-/* ======================= پخش‌کننده ویدیو (مودال) ======================= */
-const vm = $('#vm'), vv = $('#vv');
+/* ======================= پخش‌کننده ویدیو ======================= */
+const vm = $('#vm'), vv = $('#vv'), bar = $('#vbar'); let drag = false, dragR = 0;
+const dur = () => (isFinite(vv.duration) && vv.duration > 0 ? vv.duration : 0);
+function paintBar(r) { r = Math.min(1, Math.max(0, r || 0)); $('#vfl').style.width = r * 100 + '%'; $('#vth').style.left = r * 100 + '%'; }
+function paintTime(cur) { $('#vtm').textContent = fmt(cur) + ' / ' + fmt(dur()); }
+function paintBuf() { const d = dur(); let e = 0; try { if (d && vv.buffered.length) e = vv.buffered.end(vv.buffered.length - 1) / d; } catch (x) {} $('#vbf').style.width = Math.min(1, e) * 100 + '%'; }
+function refresh() { if (drag) return; const d = dur(); paintBar(d ? vv.currentTime / d : 0); paintTime(vv.currentTime); paintBuf(); }
 function openVideo(id) {
   const v = VIDEOS.find(x => x.id === id); if (!v) return;
-  au.pause(); vv.src = v.src; $('#vt').textContent = v.title; vm.hidden = false; document.body.style.overflow = 'hidden';
-  vv.play().catch(() => {}); $('#vx').focus();
+  au.pause(); $('#vt').textContent = v.title; paintBar(0); paintTime(0); $('#vbf').style.width = '0';
+  vv.src = v.src; vm.hidden = false; document.body.style.overflow = 'hidden'; vv.play().catch(() => {}); $('#vx').focus();
 }
-function closeVideo() { vv.pause(); vv.removeAttribute('src'); vv.load(); vm.hidden = true; document.body.style.overflow = ''; $('#vs').value = 0; $('#vtm').textContent = fmt(0) + ' / ' + fmt(0); }
+function closeVideo() {
+  if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  vv.pause(); vv.removeAttribute('src'); vv.load(); vm.hidden = true; document.body.style.overflow = ''; drag = false;
+}
 const vTog = () => vv.paused ? vv.play().catch(() => {}) : vv.pause();
 $('#vx').onclick = closeVideo; $('#vp').onclick = vTog; vv.onclick = vTog;
 vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
-$('#vvol').oninput = e => vv.volume = e.target.value;
-$('#vs').oninput = e => { if (vv.duration) vv.currentTime = vv.duration * e.target.value / 1000; };
-$('#vf').onclick = () => { const b = document.querySelector('.vbox'); document.fullscreenElement ? document.exitFullscreen() : (b.requestFullscreen && b.requestFullscreen()); };
-vv.addEventListener('play', () => $('#vp').textContent = '❚❚'); vv.addEventListener('pause', () => $('#vp').textContent = '▶');
-vv.addEventListener('timeupdate', () => { if (vv.duration) $('#vs').value = vv.currentTime / vv.duration * 1000; $('#vtm').textContent = fmt(vv.currentTime) + ' / ' + fmt(vv.duration); });
+$('#vvol').oninput = e => { vv.volume = e.target.value; vv.muted = false; };
+$('#vmu').onclick = () => { vv.muted = !vv.muted; };
+vv.addEventListener('volumechange', () => { $('#vmu').textContent = (vv.muted || vv.volume === 0) ? '🔇' : '🔊'; $('#vvol').value = vv.muted ? 0 : vv.volume; });
+$('#vf').onclick = () => {
+  const b = $('#vbox'), fs = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else if (b.requestFullscreen) b.requestFullscreen(); else if (b.webkitRequestFullscreen) b.webkitRequestFullscreen(); else if (vv.webkitEnterFullscreen) vv.webkitEnterFullscreen();
+};
+vv.addEventListener('play', () => $('#vp').textContent = '❚❚');
+['pause', 'ended'].forEach(ev => vv.addEventListener(ev, () => $('#vp').textContent = '▶'));
+['timeupdate', 'loadedmetadata', 'durationchange', 'seeked', 'progress'].forEach(ev => vv.addEventListener(ev, refresh));
 vv.addEventListener('error', () => { if (vv.getAttribute('src')) toast('فایل ویدیو پیدا نشد: ' + vv.getAttribute('src')); });
+// نوار زمان: کلیک، کشیدن با ماوس و لمس
+const ratio = e => { const b = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); };
+bar.addEventListener('pointerdown', e => { if (!dur()) return; drag = true; bar.setPointerCapture(e.pointerId); dragR = ratio(e); paintBar(dragR); paintTime(dragR * dur()); });
+bar.addEventListener('pointermove', e => { if (!drag) return; dragR = ratio(e); paintBar(dragR); paintTime(dragR * dur()); });
+const endDrag = e => { if (!drag) return; drag = false; if (dur()) vv.currentTime = dragR * dur(); refresh(); };
+bar.addEventListener('pointerup', endDrag); bar.addEventListener('pointercancel', () => { drag = false; refresh(); });
 document.addEventListener('keydown', e => {
   if (vm.hidden) return;
   if (e.key === 'Escape') closeVideo();
-  else if (e.key === ' ' && !['INPUT', 'BUTTON'].includes(document.activeElement.tagName)) { e.preventDefault(); vTog(); }
+  else if (e.key === 'ArrowRight' && dur()) vv.currentTime = Math.min(dur(), vv.currentTime + 5);
+  else if (e.key === 'ArrowLeft' && dur()) vv.currentTime = Math.max(0, vv.currentTime - 5);
+  else if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); vTog(); }
 });
 
-/* ======================= کلیک‌ها (لایک / پخش) ======================= */
-function toggleLike(k) { likes.has(k) ? likes.delete(k) : likes.add(k); saveLikes(); paintLikes(); }
+/* ======================= کلیک‌ها و جستجو ======================= */
 document.addEventListener('click', e => {
   const l = e.target.closest('[data-like]'); if (l) return toggleLike(l.dataset.like);
   const o = e.target.closest('[data-open]'); if (o) return openVideo(o.dataset.open);
   const s = e.target.closest('[data-song]'); if (s) { const i = +s.dataset.song; i === idx && au.src ? togglePlay() : loadTrack(i, true); }
 });
-
-/* ======================= جستجو ======================= */
 $('#q').addEventListener('input', e => { renderVideos(e.target.value); renderSongs(e.target.value); });
 
-/* ======================= تم‌ها و ذرات پس‌زمینه ======================= */
+/* ======================= انتخاب نسخه موبایل / دسکتاپ ======================= */
+function fit() { const b = document.body; b.classList.toggle('compact', b.classList.contains('mobile') || innerWidth < 700); }
+function setDevice(d) { document.body.classList.remove('mobile', 'desktop'); document.body.classList.add(d); store.set('nexushub-device', d); fit(); }
+function showChoice() { $('#choice').hidden = false; document.body.style.overflow = 'hidden'; }
+document.querySelectorAll('#choice button').forEach(b => b.onclick = () => { setDevice(b.dataset.d); $('#choice').hidden = true; document.body.style.overflow = ''; });
+$('#dv').onclick = showChoice;
+
+/* ======================= تم‌ها و پس‌زمینه متحرک ======================= */
 const TEXT = {
-  sad: ['به دنیای افسانه‌ای خوش آمدید', 'باران آرام می‌بارد و خاطره‌ها یکی‌یکی بیدار می‌شوند. بنشینید، گوش بدهید و بگذارید دل سبک شود.'],
-  horror: ['به دنیای افسانه‌ای خوش آمدید', 'چراغ‌ها کم‌سو می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.'],
-  classic: ['به دنیای افسانه‌ای خوش آمدید', 'مثل ورق زدن آلبومی قدیمی، میان تصویرها و آهنگ‌هایی که بوی روزهای گذشته می‌دهند قدم بزنید.']
+  sad: 'باران بی‌صدا می‌بارد و خاطره‌ها یکی‌یکی از تاریکی بیرون می‌آیند. بنشینید و بگذارید دل سنگینتان آرام شود.',
+  horror: 'چراغ‌ها خاموش می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.'
 };
-const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], mode = 'sad', W, H;
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], figs = [], mode = 'sad', W, H;
 const R = (a, b) => a + Math.random() * (b - a);
 function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
 function seed() {
-  const n = mode === 'sad' ? 130 : mode === 'horror' ? 60 : 45;
-  parts = Array.from({ length: n }, () => ({ x: R(0, W), y: R(0, H), l: R(10, 24), v: R(2, 5), s: R(1, 3), a: R(.2, .6), d: R(-.4, .4) }));
+  const m = innerWidth < 700;
+  if (mode === 'sad') { parts = Array.from({ length: m ? 130 : 240 }, () => ({ x: R(0, W + 100), y: R(0, H), l: R(18, 36), v: R(5, 9), a: R(.15, .4) })); figs = []; }
+  else { parts = Array.from({ length: m ? 35 : 70 }, () => ({ x: R(0, W), y: R(0, H), s: R(.8, 2.4), v: R(.2, .7), d: R(-.3, .3), a: R(.2, .7) }));
+    figs = Array.from({ length: m ? 3 : 5 }, () => ({ x: R(0, W), h: R(H * .35, H * .6), w: R(50, 80), ph: R(0, 6), sp: R(.0004, .0009), a: R(.08, .2) })); }
 }
-function draw() {
+function draw(t) {
   cx.clearRect(0, 0, W, H);
-  for (const p of parts) {
-    if (mode === 'sad') {
-      cx.strokeStyle = `rgba(150,180,230,${p.a * .6})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - 2, p.y + p.l); cx.stroke();
-      p.y += p.v * .7; p.x -= .3; if (p.y > H) { p.y = -p.l; p.x = R(0, W); }
-    } else if (mode === 'horror') {
-      cx.fillStyle = `rgba(220,20,30,${p.a})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill();
-      p.y -= p.v * .25; p.x += p.d; if (p.y < -5) { p.y = H + 5; p.x = R(0, W); }
-    } else {
-      cx.fillStyle = `rgba(140,95,40,${p.a * .5})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill();
-      p.y += p.v * .08; p.x += p.d * .4; if (p.y > H) { p.y = -5; p.x = R(0, W); }
+  if (mode === 'sad') {
+    cx.lineWidth = 1.4;
+    for (const p of parts) { cx.strokeStyle = `rgba(110,140,190,${p.a})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - 4, p.y + p.l); cx.stroke(); p.y += p.v; p.x -= .6; if (p.y > H) { p.y = -p.l; p.x = R(0, W + 100); } }
+  } else {
+    for (const f of figs) { // سایه‌های محوِ در حال حرکت
+      const x = f.x + Math.sin(t * f.sp + f.ph) * 70, al = f.a * (.55 + .45 * Math.sin(t * f.sp * 1.7 + f.ph)), top = H - f.h;
+      cx.shadowBlur = 45; cx.shadowColor = 'rgba(130,0,12,.7)'; cx.fillStyle = `rgba(35,0,4,${al * 4})`;
+      cx.beginPath(); cx.arc(x, top + f.w * .3, f.w * .26, 0, 7); cx.fill();
+      cx.beginPath(); cx.ellipse(x, top + f.h * .55, f.w * .5, f.h * .45, 0, 0, 7); cx.fill();
     }
+    cx.shadowBlur = 0;
+    for (const p of parts) { cx.fillStyle = `rgba(210,20,30,${p.a})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); p.y -= p.v; p.x += p.d; if (p.y < -5) { p.y = H + 5; p.x = R(0, W); } }
   }
   requestAnimationFrame(draw);
 }
 function setTheme(t) {
   mode = t; document.documentElement.dataset.theme = t; store.set('nexushub-theme', t);
-  document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-  $('#ttl').textContent = TEXT[t][0]; $('#ttl').dataset.text = TEXT[t][0]; $('#sub').textContent = TEXT[t][1]; seed();
+  document.querySelectorAll('.themes button[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $('#sub').textContent = TEXT[t]; seed();
 }
-document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
-addEventListener('resize', () => { size(); seed(); }); size();
+document.querySelectorAll('.themes button[data-t]').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+addEventListener('resize', () => { size(); seed(); fit(); }); size();
 
 /* ======================= شروع ======================= */
-renderVideos(); loadTrack(0, false);
-const saved = store.get('nexushub-theme', 'sad'); setTheme(TEXT[saved] ? saved : 'sad');
-draw();
+document.body.style.overflow = 'hidden';
+renderVideos(); renderSongs(); loadTrack(0, false);
+const st = store.get('nexushub-theme', 'sad'); setTheme(TEXT[st] ? st : 'sad');
+const dv = store.get('nexushub-device', ''); if (dv === 'mobile' || dv === 'desktop') setDevice(dv); else fit();
+requestAnimationFrame(draw);
+// انیمیشن شروع سایت، سپس صفحه انتخاب نسخه (فقط بار اول)
+setTimeout(() => {
+  $('#intro').classList.add('out'); setTimeout(() => $('#intro').remove(), 1100);
+  if (dv === 'mobile' || dv === 'desktop') document.body.style.overflow = ''; else showChoice();
+}, 2100);
 </script>
 </body>
 </html>
