@@ -302,17 +302,19 @@ document.querySelectorAll('h2.rv').forEach(reveal);
 let AC, an, fdata, eqIdx = [[1, 3], [3, 7], [7, 18], [18, 50], [50, 140]];
 function getCtx() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } return AC; }
 function initEq() {
-  if (an || location.protocol === 'file:') return; // روی file:// مرورگر اجازه تحلیل صدا نمی‌دهد
+  if (an || location.protocol === 'file:') return; // روی file:// مرورگر اجازه تحلیل صدا نمی‌دهد (اکولایزر جایگزین کار می‌کند)
+  try { const u = au.getAttribute('src'); if (u && new URL(u, location.href).origin !== location.origin) return; } catch (e) { return; } // منبع cross-origin بدون CORS صدا را بی‌صدا می‌کند
   try {
-    const c = getCtx(), s = c.createMediaElementSource(au); an = c.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .55;
+    const c = getCtx(), s = c.createMediaElementSource(au); an = c.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .6; an.minDecibels = -90; an.maxDecibels = -12;
     s.connect(an); an.connect(c.destination); fdata = new Uint8Array(an.frequencyBinCount);
     const hz = c.sampleRate / an.fftSize, ix = f => Math.min(fdata.length - 1, Math.max(1, Math.round(f / hz)));
-    eqIdx = [[40, 150], [150, 400], [400, 1200], [1200, 3500], [3500, 9000]].map(([a, b]) => [ix(a), Math.max(ix(a) + 1, ix(b))]);
+    const ed = [40, 116, 334, 966, 2790, 8000]; // لبه‌ی باندها با فاصله‌ی لگاریتمی: باس تا زیر
+    eqIdx = [0, 1, 2, 3, 4].map(i => [ix(ed[i]), Math.max(ix(ed[i]) + 1, ix(ed[i + 1]))]);
   } catch (e) { an = null; }
 }
 const ec = $('#eqc'), ex = ec.getContext('2d'), mpEl = $('#mp'), EQ_N = 5, eqV = new Float32Array(EQ_N);
 let eqRun = false, eqLast = 0, eqBass = 0, accent = '#d3101f';
-const EQ_GAIN = [1, 1.08, 1.25, 1.6, 2.1], EQ_UP = 140, EQ_DOWN = 210; // ثابت زمانی (ms): صعود سریع‌تر، نزول سنگین‌تر ≈ ۰٫۵ ثانیه
+const eqEnv = Array.from({ length: 5 }, () => ({ pk: .3, fl: 0 })), EQ_UP = 140, EQ_DOWN = 210; // ثابت زمانی (ms): صعود سریع‌تر، نزول سنگین‌تر ≈ ۰٫۵ ثانیه
 function pill(c, x, y, w, h) { const r = Math.min(w, h) / 2; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill(); }
 function eqFrame(now) {
   const dt = Math.min(64, Math.max(1, now - (eqLast || now - 16))); eqLast = now;
@@ -320,8 +322,10 @@ function eqFrame(now) {
   if (playing && an) {
     an.getByteFrequencyData(fdata); bass = (fdata[1] + fdata[2] + fdata[3] + fdata[4]) / 1020;
     for (let i = 0; i < EQ_N; i++) {
-      const [a, b] = eqIdx[i]; let sum = 0, mx = 0; for (let k = a; k < b; k++) { sum += fdata[k]; if (fdata[k] > mx) mx = fdata[k]; }
-      tg[i] = Math.min(1, (sum / (b - a) * .5 + mx * .5) / 255 * EQ_GAIN[i] * (.72 + .55 * bass)); // باس همه میله‌ها را سنگین‌تر می‌کند
+      const [a, b] = eqIdx[i]; let sum = 0; for (let k = a; k < b; k++) sum += fdata[k];
+      const v = sum / (b - a) / 255, e = eqEnv[i]; // نرمال‌سازی نسبت به قله و میانگین خودِ هر باند، تا میله‌ها هرگز به سقف نچسبند
+      e.pk = Math.max(v, e.pk - dt * .00012); e.fl += (v - e.fl) * (1 - Math.exp(-dt / 1500));
+      tg[i] = Math.pow(Math.min(1, Math.max(0, (v - e.fl * .85) / Math.max(.12, e.pk - e.fl * .85))), 1.6);
     }
   } else if (playing) { // جایگزین وقتی آنالایزر در دسترس نیست (مثلاً file://)
     const t = now / 1000; bass = Math.pow(Math.max(0, Math.sin(t * 10.7)), 3);
