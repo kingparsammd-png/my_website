@@ -54,8 +54,13 @@ nav{display:flex;gap:4px;flex:1}nav a{color:var(--text);text-decoration:none;pad
 .hero{text-align:center;padding:96px 0 54px}
 .hero h1{font-family:var(--fh);font-weight:var(--hw);font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.6;color:#fff}
 .desktop .hero h1{font-size:5rem}
-[data-theme="horror"] .hero h1{animation:gl 8s infinite}
-@keyframes gl{0%,91%,100%{text-shadow:var(--ts);transform:none}92%{text-shadow:-3px 0 #f00,3px 0 #0ff,var(--ts);transform:translateX(1px)}94%{text-shadow:2px 0 #f00,-2px 0 #0ff,var(--ts);transform:none}96%{text-shadow:var(--ts)}}
+[data-theme="horror"] .hero h1{color:#ffd0d3;text-shadow:0 0 4px #ff9aa1,0 0 14px #ff1f33,0 0 32px #e00018,0 0 64px #b00012,0 0 120px #6a0009;animation:hum 3.2s linear infinite}
+[data-theme="horror"] .hero h1.dim{color:#c8434d;text-shadow:0 0 3px #ff2a3a,0 0 12px #a00012}
+[data-theme="horror"] .hero h1.off{color:#2a0407;text-shadow:0 0 1px rgba(150,0,14,.45)}
+[data-theme="horror"] .hero p{text-shadow:0 0 10px rgba(211,16,31,.35);animation:sf 5.5s linear infinite;transition:filter .08s}
+[data-theme="horror"] .hero p.dip{filter:brightness(.55)}
+@keyframes hum{0%,46%,56%,100%{filter:brightness(1)}48%{filter:brightness(.82)}50%{filter:brightness(1.12)}53%{filter:brightness(.94)}}
+@keyframes sf{0%,100%{opacity:1}12%{opacity:.8}14%{opacity:1}41%{opacity:1}42%{opacity:.45}43%{opacity:1}44%{opacity:.7}45%{opacity:1}78%{opacity:.88}80%{opacity:1}}
 .hero p{max-width:60ch;margin:12px auto 30px;color:var(--muted);font-size:1.08rem}
 .search{display:flex;max-width:540px;margin:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
 .search input{flex:1;background:none;border:0;padding:12px 20px;font-size:1rem;outline:0}.search input::placeholder{color:var(--muted)}.search span{padding:12px 16px;color:var(--accent)}
@@ -80,13 +85,15 @@ h2{font-family:var(--fh);font-weight:var(--hw);font-size:2rem;color:var(--accent
 .empty{color:var(--muted);padding:20px 0}footer{text-align:center;color:var(--muted);padding:30px 18px;font-size:.9rem}
 
 /* ============ اسلایدرها (رنج) ============ */
-input[type=range]{-webkit-appearance:none;appearance:none;height:16px;background:transparent;direction:ltr;cursor:pointer;--p:0%;--track:rgba(255,255,255,.14)}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--p),var(--track) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:radial-gradient(circle,#fff 25%,var(--accent) 60%);border:0;box-shadow:0 0 0 3px var(--glow),0 0 14px var(--glow);transition:transform .2s}
-input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--track)}
-input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--accent)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 25%,var(--accent) 60%);box-shadow:0 0 0 3px var(--glow),0 0 14px var(--glow)}
-input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;margin:0;padding:0;background:transparent;direction:ltr;cursor:pointer;
+  --p:0%;--v:0;--tw:18px;--track:rgba(255,255,255,.16);--fill:calc(var(--tw)/2 + (100% - var(--tw))*var(--v))}
+input[type=range]:focus{outline:none}input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--fill),var(--track) var(--fill))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,var(--accent) 75%);box-shadow:0 0 0 3px rgba(255,255,255,.1),0 0 10px 2px var(--accent),0 0 24px var(--glow);transition:transform .15s}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,var(--accent) 75%);box-shadow:0 0 0 3px rgba(255,255,255,.1),0 0 10px 2px var(--accent),0 0 24px var(--glow)}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 
 /* ============ پخش‌کننده ویدیو ============ */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px;animation:fi .3s}.modal[hidden]{display:none}
@@ -108,7 +115,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
   box-shadow:0 0 calc(12px + var(--b)*34px) rgba(0,0,0,.6),0 0 calc(var(--b)*26px) var(--glow),0 0 0 1px var(--border)}
 .disc{width:52px;height:52px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--bg2));border:2px solid var(--accent);box-shadow:0 0 calc(8px + var(--b)*22px) var(--glow);animation:spin 8s linear infinite;animation-play-state:paused}
 .disc.on{animation-play-state:running}.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.disc::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
-#eqc{width:84px;height:34px;flex:none}
+#eqc{width:50px;height:34px;flex:none}
 .mi{min-width:100px;flex:1}.mi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--muted)}
 .mc{display:flex;align-items:center;gap:6px;direction:ltr}.mc button{font-size:1.1rem;width:38px;height:38px;border-radius:50%}
 .mc .big{background:var(--accent);color:#fff;font-size:1.2rem;width:46px;height:46px;box-shadow:0 0 16px var(--glow)}
@@ -125,7 +132,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
 .compact h2{font-size:1.5rem}.compact .rowv .card{flex-basis:78vw}
 .compact .song{padding:8px 10px;gap:10px}.compact .sc{width:44px;height:44px}
 .compact #mp{bottom:6px;width:calc(100% - 12px);padding:7px 10px 6px;gap:2px 8px;border-radius:14px}
-.compact .disc{width:38px;height:38px}.compact #eqc{width:46px;height:26px}
+.compact .disc{width:38px;height:38px}.compact #eqc{width:38px;height:26px}
 .compact .mi b{font-size:.85rem}.compact .mi small{font-size:.72rem}
 .compact #pv,.compact .mvol,.compact .mseek span{display:none}
 .compact .mc button{width:34px;height:34px}.compact .mc .big{width:40px;height:40px}
@@ -135,21 +142,23 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
 #intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;cursor:pointer;
   background:radial-gradient(circle at 50% 50%,#2c0005 0%,#000 66%);transition:opacity 1s,visibility 1s,transform 1.2s}
 #intro.out{opacity:0;visibility:hidden;transform:scale(1.3)}
-.logo{display:flex;direction:ltr;font:800 clamp(2.6rem,11vw,6.5rem) 'Vazirmatn',sans-serif;color:#d3101f;text-shadow:0 0 30px #b00,0 0 90px #600;animation:zm 3.4s ease-in forwards}
-.logo span{display:inline-block;opacity:0;animation:fly .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.09s)}
-.streak{position:absolute;top:50%;left:-30%;width:30%;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#ff3b4a,transparent);box-shadow:0 0 30px 6px #c00;animation:sw 1.1s 1.3s ease-in forwards}
-@keyframes fly{from{opacity:0;transform:translateY(-70px) scale(2.4);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes zm{to{transform:scale(1.12)}}@keyframes sw{from{left:-30%;opacity:1}to{left:110%;opacity:1}}
+#ash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.logo{position:relative;z-index:1;direction:ltr;white-space:nowrap;font:800 clamp(2.6rem,11vw,6.5rem)/1.2 'Vazirmatn',sans-serif;color:#b3000f;opacity:0;filter:blur(10px);
+  transition:opacity 1.4s ease-out,filter 1.4s ease-out;animation:throb 2.6s ease-in-out infinite}
+@keyframes throb{0%,100%{text-shadow:0 0 22px #8a0010,0 0 70px #520008}50%{text-shadow:0 0 34px #c40014,0 0 110px #7a000c}}
+.streak{position:absolute;top:50%;left:-30%;width:30%;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#ff3b4a,transparent);box-shadow:0 0 30px 6px #c00}
+.streak.go{animation:sw 1.1s ease-in forwards}
+@keyframes sw{from{left:-30%;opacity:1}to{left:110%;opacity:1}}
 #toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:400;background:var(--accent);color:#fff;padding:8px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.4s;max-width:90%;text-align:center}#toast.show{opacity:1}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fi{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.logo span{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#ash{display:none}.logo{opacity:1!important;filter:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div id="grain" aria-hidden="true"></div>
 
-<div id="intro" aria-hidden="true"><div class="logo"><span style="--i:0">N</span><span style="--i:1">e</span><span style="--i:2">x</span><span style="--i:3">u</span><span style="--i:4">s</span><span style="--i:5">H</span><span style="--i:6">u</span><span style="--i:7">b</span></div><i class="streak"></i></div>
+<div id="intro" aria-hidden="true"><canvas id="ash"></canvas><div class="logo" id="logo">NexusHub</div><i class="streak"></i></div>
 
 <header>
   <div class="hbar">
@@ -191,7 +200,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.25)}
 
 <div id="mp">
   <div class="disc" id="disc"></div>
-  <canvas id="eqc" width="168" height="68" aria-hidden="true"></canvas>
+  <canvas id="eqc" width="100" height="68" aria-hidden="true"></canvas>
   <div class="mi"><b id="mt">—</b><small id="ma"></small></div>
   <div class="mc"><button id="pv" aria-label="قبلی">⏮</button><button id="pp" class="big" aria-label="پخش/توقف">▶</button><button id="nx" aria-label="بعدی">⏭</button></div>
   <button class="like" id="ml" aria-label="پسندیدن">♡</button>
@@ -234,9 +243,15 @@ const p2 = n => String(n).padStart(2, '0');
 function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return fd((h ? h + ':' : '') + p2(m) + ':' + p2(s)); }
 let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-// پر کردن خط اسلایدر با رنگ تم
-const paint = el => el.style.setProperty('--p', ((el.value - el.min) / ((el.max || 100) - el.min) * 100) + '%');
-document.addEventListener('input', e => { if (e.target.type === 'range') paint(e.target); });
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// پر کردن خط اسلایدر: --p (درصد) و --v (عدد ۰ تا ۱) را همیشه از روی مقدار واقعی می‌نویسد
+const paint = el => {
+  const mn = +el.min || 0, mx = el.max === '' ? 100 : +el.max; let r = (+el.value - mn) / ((mx - mn) || 1);
+  r = isFinite(r) ? Math.min(1, Math.max(0, r)) : 0;
+  el.style.setProperty('--p', r * 100 + '%'); el.style.setProperty('--v', r);
+};
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.type === 'range') paint(e.target); }));
+addEventListener('pageshow', () => document.querySelectorAll('input[type=range]').forEach(paint));
 
 /* ======================= تشخیص خودکار دستگاه ======================= */
 const mob = /Android|iPhone|iPad|iPod|Mobile|Opera Mini/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && innerWidth < 1024);
@@ -283,32 +298,45 @@ function renderSongs(q = '') {
 function markSongs() { document.querySelectorAll('.song').forEach(el => { const i = +el.dataset.i; el.classList.toggle('on', i === idx); el.querySelector('.sp').textContent = (i === idx && !au.paused) ? '❚❚' : '▶'; }); }
 document.querySelectorAll('h2.rv').forEach(reveal);
 
-/* ======================= Web Audio: اکولایزر واقعی ======================= */
-let AC, an, fdata; const bars = new Array(14).fill(0);
+/* ======================= Web Audio: اکولایزر ۵ میله‌ای نرم ======================= */
+let AC, an, fdata, eqIdx = [[1, 3], [3, 7], [7, 18], [18, 50], [50, 140]];
 function getCtx() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } return AC; }
-// اتصال المنت آهنگ به AnalyserNode (باید بعد از کلیک کاربر انجام شود)
 function initEq() {
   if (an || location.protocol === 'file:') return; // روی file:// مرورگر اجازه تحلیل صدا نمی‌دهد
   try {
-    const c = getCtx(), s = c.createMediaElementSource(au); an = c.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .8;
+    const c = getCtx(), s = c.createMediaElementSource(au); an = c.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .55;
     s.connect(an); an.connect(c.destination); fdata = new Uint8Array(an.frequencyBinCount);
+    const hz = c.sampleRate / an.fftSize, ix = f => Math.min(fdata.length - 1, Math.max(1, Math.round(f / hz)));
+    eqIdx = [[40, 150], [150, 400], [400, 1200], [1200, 3500], [3500, 9000]].map(([a, b]) => [ix(a), Math.max(ix(a) + 1, ix(b))]);
   } catch (e) { an = null; }
 }
-const ec = $('#eqc'), ex = ec.getContext('2d'); let eqRun = false, accent = '#d3101f';
-function eqFrame() {
-  const playing = !au.paused && an; let bass = 0, alive = false;
-  if (playing) { an.getByteFrequencyData(fdata); bass = (fdata[0] + fdata[1] + fdata[2] + fdata[3]) / 1020; }
-  const n = bars.length, w = ec.width, h = ec.height, bw = w / n;
-  ex.clearRect(0, 0, w, h); ex.fillStyle = accent; ex.shadowColor = accent; ex.shadowBlur = 10;
-  for (let i = 0; i < n; i++) {
-    const v = playing ? fdata[Math.min(fdata.length - 1, 1 + Math.round(Math.pow(i / (n - 1), 1.6) * 38))] / 255 : 0;
-    bars[i] = v > bars[i] ? v : bars[i] * .87; if (bars[i] > .01) alive = true;
-    const bh = Math.max(3, bars[i] * h); ex.fillRect(i * bw + 2, h - bh, bw - 4, bh);
+const ec = $('#eqc'), ex = ec.getContext('2d'), mpEl = $('#mp'), EQ_N = 5, eqV = new Float32Array(EQ_N);
+let eqRun = false, eqLast = 0, eqBass = 0, accent = '#d3101f';
+const EQ_GAIN = [1, 1.08, 1.25, 1.6, 2.1], EQ_UP = 140, EQ_DOWN = 210; // ثابت زمانی (ms): صعود سریع‌تر، نزول سنگین‌تر ≈ ۰٫۵ ثانیه
+function pill(c, x, y, w, h) { const r = Math.min(w, h) / 2; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill(); }
+function eqFrame(now) {
+  const dt = Math.min(64, Math.max(1, now - (eqLast || now - 16))); eqLast = now;
+  const playing = !au.paused, tg = [0, 0, 0, 0, 0]; let bass = 0;
+  if (playing && an) {
+    an.getByteFrequencyData(fdata); bass = (fdata[1] + fdata[2] + fdata[3] + fdata[4]) / 1020;
+    for (let i = 0; i < EQ_N; i++) {
+      const [a, b] = eqIdx[i]; let sum = 0, mx = 0; for (let k = a; k < b; k++) { sum += fdata[k]; if (fdata[k] > mx) mx = fdata[k]; }
+      tg[i] = Math.min(1, (sum / (b - a) * .5 + mx * .5) / 255 * EQ_GAIN[i] * (.72 + .55 * bass)); // باس همه میله‌ها را سنگین‌تر می‌کند
+    }
+  } else if (playing) { // جایگزین وقتی آنالایزر در دسترس نیست (مثلاً file://)
+    const t = now / 1000; bass = Math.pow(Math.max(0, Math.sin(t * 10.7)), 3);
+    for (let i = 0; i < EQ_N; i++) tg[i] = Math.min(1, .22 + .3 * (.5 + .5 * Math.sin(t * (1.3 + i * .55) + i * 1.9)) + .38 * bass * (1 - i * .16));
   }
-  $('#mp').style.setProperty('--b', (playing ? Math.pow(bass, 2) : 0).toFixed(2));
-  if (playing || alive) requestAnimationFrame(eqFrame); else { eqRun = false; ex.clearRect(0, 0, w, h); }
+  eqBass += (bass - eqBass) * (1 - Math.exp(-dt / 90));
+  let top = 0;
+  for (let i = 0; i < EQ_N; i++) { eqV[i] += (tg[i] - eqV[i]) * (1 - Math.exp(-dt / (tg[i] > eqV[i] ? EQ_UP : EQ_DOWN))); if (eqV[i] > top) top = eqV[i]; } // lerp مستقل از نرخ فریم
+  const w = ec.width, h = ec.height, pad = 6, bw = 13, gap = (w - pad * 2 - bw * EQ_N) / (EQ_N - 1), maxH = h - 8;
+  ex.clearRect(0, 0, w, h); ex.fillStyle = accent; ex.shadowColor = accent; ex.shadowBlur = 10; ex.globalAlpha = playing ? 1 : Math.min(1, top * 6);
+  for (let i = 0; i < EQ_N; i++) { const bh = bw + eqV[i] * (maxH - bw); pill(ex, pad + i * (bw + gap), h - 3 - bh, bw, bh); }
+  ex.globalAlpha = 1; mpEl.style.setProperty('--b', Math.pow(eqBass, 2).toFixed(2));
+  if (playing || top > .004) requestAnimationFrame(eqFrame); else { eqRun = false; eqBass = 0; mpEl.style.setProperty('--b', 0); ex.clearRect(0, 0, w, h); }
 }
-function startEq() { if (!eqRun) { eqRun = true; requestAnimationFrame(eqFrame); } }
+function startEq() { if (!eqRun) { eqRun = true; eqLast = 0; requestAnimationFrame(eqFrame); } }
 
 /* ======================= پخش‌کننده موسیقی ======================= */
 const au = $('#au'); let idx = 0, tried = false; au.volume = .8;
@@ -325,15 +353,17 @@ function syncUI() { const p = !au.paused; $('#pp').textContent = p ? '❚❚' : 
 function togglePlay() { tried = true; if (au.paused) { initEq(); if (!au.src) loadTrack(idx, false); au.play().catch(() => toast('فایل آهنگ پیدا نشد. مسیر آن را در آرایه SONGS بررسی کنید.')); } else au.pause(); }
 $('#pp').onclick = togglePlay; $('#nx').onclick = () => loadTrack(idx + 1, true);
 $('#pv').onclick = () => (au.currentTime > 4 ? (au.currentTime = 0) : loadTrack(idx - 1, true));
-$('#mv').oninput = e => au.volume = e.target.value;
-$('#ms').oninput = e => { if (isFinite(au.duration)) au.currentTime = au.duration * e.target.value / 1000; };
+$('#mv').oninput = e => { au.volume = +e.target.value; paint(e.target); };
+au.addEventListener('volumechange', () => { const m = $('#mv'); if (Math.abs(m.value - au.volume) > 1e-6) m.value = au.volume; paint(m); });
+let seeking = false; $('#ms').addEventListener('pointerdown', () => seeking = true); ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, () => seeking = false));
+$('#ms').oninput = e => { paint(e.target); if (isFinite(au.duration)) { au.currentTime = au.duration * e.target.value / 1000; $('#mc').textContent = fmt(au.currentTime); } };
 $('#ml').onclick = () => toggleLike('s:' + SONGS[idx].id);
 au.addEventListener('play', () => { if (AC && AC.state === 'suspended') AC.resume(); syncUI(); startEq(); });
 au.addEventListener('pause', syncUI);
 au.addEventListener('ended', () => loadTrack(idx + 1, true));
 au.addEventListener('error', () => { if (tried && au.getAttribute('src')) toast('فایل آهنگ پیدا نشد: ' + au.getAttribute('src')); });
 au.addEventListener('loadedmetadata', () => $('#md').textContent = fmt(au.duration));
-au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (isFinite(au.duration) && au.duration > 0) { $('#ms').value = au.currentTime / au.duration * 1000; paint($('#ms')); } });
+au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (!seeking && isFinite(au.duration) && au.duration > 0) { $('#ms').value = au.currentTime / au.duration * 1000; paint($('#ms')); } });
 
 /* ======================= پخش‌کننده ویدیو ======================= */
 const vm = $('#vm'), vv = $('#vv'), bar = $('#vbar'); let drag = false, dragR = 0;
@@ -354,7 +384,7 @@ function closeVideo() {
 const vTog = () => vv.paused ? vv.play().catch(() => {}) : vv.pause();
 $('#vx').onclick = closeVideo; $('#vp').onclick = vTog; vv.onclick = vTog;
 vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
-$('#vvol').oninput = e => { vv.volume = e.target.value; vv.muted = false; };
+$('#vvol').oninput = e => { vv.volume = +e.target.value; vv.muted = false; paint(e.target); };
 $('#vmu').onclick = () => { vv.muted = !vv.muted; };
 vv.addEventListener('volumechange', () => { $('#vmu').textContent = (vv.muted || vv.volume === 0) ? '🔇' : '🔊'; $('#vvol').value = vv.muted ? 0 : vv.volume; paint($('#vvol')); });
 $('#vf').onclick = () => {
@@ -432,13 +462,29 @@ function draw(t) {
 function setTheme(t) {
   mode = t; document.documentElement.dataset.theme = t; store.set('nexushub-theme', t);
   document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-  $('#sub').textContent = TEXT[t]; accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); seed();
+  $('#sub').textContent = TEXT[t]; accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); seed(); neonKick();
 }
 document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
 addEventListener('resize', () => { size(); seed(); fit(); }); size();
 
-/* ======================= اینترو سینمایی ======================= */
-let introOn = true;
+/* ======================= تیتر نئونیِ خراب (حالت ترسناک) ======================= */
+const ttl = $('#ttl'), sub = $('#sub'); let neonT = 0;
+function neonSet(s) { ttl.classList.toggle('off', s === 'off'); ttl.classList.toggle('dim', s === 'dim'); sub.classList.toggle('dip', s !== 'on'); }
+function neonRun(steps, i = 0) {
+  if (mode !== 'horror' || RM) return neonSet('on');
+  if (i >= steps.length) { neonSet('on'); neonT = setTimeout(neonBurst, R(1400, 5200)); return; }
+  neonSet(steps[i][0]); neonT = setTimeout(() => neonRun(steps, i + 1), steps[i][1]);
+}
+function neonBurst() {
+  const s = [], n = 2 + Math.floor(Math.random() * 5);
+  for (let i = 0; i < n; i++) s.push([Math.random() < .6 ? 'off' : 'dim', R(35, 150)], ['on', R(25, 130)]);
+  if (Math.random() < .3) s.push(['off', R(450, 1100)]); // گاهی مدتی کامل خاموش می‌شود
+  neonRun(s);
+}
+function neonKick() { clearTimeout(neonT); neonSet('on'); if (mode === 'horror' && !RM) neonT = setTimeout(neonBurst, R(900, 2200)); }
+
+/* ======================= اینترو سینمایی: لوگو ← خاکستر ← بازسازی ======================= */
+let introOn = true, introRAF = 0; const introT = [], later = (fn, ms) => introT.push(setTimeout(fn, ms));
 function boom(c) { // صدای عمیق و سینمایی با Web Audio
   const t = c.currentTime, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + 2.6); g.connect(c.destination);
   const o = c.createOscillator(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(32, t + 1.8); o.connect(g); o.start(t); o.stop(t + 2.7);
@@ -446,9 +492,65 @@ function boom(c) { // صدای عمیق و سینمایی با Web Audio
   g2.gain.setValueAtTime(0, t + .3); g2.gain.linearRampToValueAtTime(.12, t + 1); g2.gain.exponentialRampToValueAtTime(.001, t + 2.8);
   o2.connect(f); f.connect(g2); g2.connect(c.destination); o2.start(t + .3); o2.stop(t + 2.9);
 }
-function endIntro() { if (!introOn) return; introOn = false; $('#intro').classList.add('out'); document.body.style.overflow = ''; setTimeout(() => $('#intro').remove(), 1300); }
+function endIntro() { if (!introOn) return; introOn = false; introT.forEach(clearTimeout); cancelAnimationFrame(introRAF); $('#intro').classList.add('out'); document.body.style.overflow = ''; setTimeout(() => $('#intro').remove(), 1300); }
 $('#intro').onclick = endIntro;
 try { const c = getCtx(); if (c) { const go = () => { if (introOn) boom(c); }; c.state === 'running' ? go() : c.resume().then(go).catch(() => {}); } } catch (e) {}
+
+function runIntro() {
+  const T2 = 1700, T3 = 3800, TS = 5500, TEND = 6700; // شروع پراکندگی، شروع بازسازی، نمایش لوگوی کامل، پایان
+  const logo = $('#logo'), cvs = $('#ash'), streak = $('#intro .streak'); later(endIntro, TEND);
+  if (RM) { logo.style.opacity = 1; later(endIntro, 1800); return; }
+  const g = cvs.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight;
+  cvs.width = w * dpr; cvs.height = h * dpr; g.scale(dpr, dpr);
+  let P = [], glow, gx = 0, gy = 0, minX = 0, spanX = 1, phase = 0, t0 = 0, last = 0, solid = false;
+  const COL = ['#b3000f', '#e0381c', '#756c68']; // قرمز تیره، اخگر، خاکستر
+  void logo.offsetWidth; logo.style.opacity = 1; logo.style.filter = 'blur(0)'; // فاز ۱: لوگوی کامل با درخشش قرمز
+
+  function build() { // تبدیل لوگو به ذرات
+    const cs = getComputedStyle(logo), fs = parseFloat(cs.fontSize), r = logo.getBoundingClientRect(), pad = 110;
+    const font = `800 ${fs}px ${cs.fontFamily}`, ow = Math.ceil(r.width + pad * 2), oh = Math.ceil(r.height + pad * 2);
+    gx = r.left + r.width / 2 - ow / 2; gy = r.top + r.height / 2 - oh / 2;
+    const off = document.createElement('canvas'); off.width = ow; off.height = oh; const o = off.getContext('2d');
+    o.font = font; o.textAlign = 'center'; const m = o.measureText('NexusHub');
+    const by = oh / 2 + ((m.fontBoundingBoxAscent ?? fs * .95) - (m.fontBoundingBoxDescent ?? fs * .3)) / 2;
+    o.fillStyle = '#fff'; o.fillText('NexusHub', ow / 2, by);
+    const d = o.getImageData(0, 0, ow, oh).data, st = Math.max(1, Math.round(fs / 45)), sz = st * 1.3 + .5;
+    for (let y = 0; y < oh; y += st) for (let x = 0; x < ow; x += st) if (d[(y * ow + x) * 4 + 3] > 110) {
+      const hx = gx + x + R(0, st), hy = gy + y + R(0, st);
+      P.push({ hx, hy, x: hx, y: hy, z: sz, a: 1, b: 0, vx: R(40, 200), vy: R(-90, 20), wf: R(2, 5), wob: R(0, 6.3), life: R(1000, 1700), sw: R(30, 90) * (Math.random() < .5 ? -1 : 1), r2: Math.random() });
+    }
+    minX = Math.min(...P.map(p => p.hx)); spanX = Math.max(...P.map(p => p.hx)) - minX || 1;
+    for (const p of P) p.delay = (p.hx - minX) / spanX * 650 + R(0, 250); // خاکستر شدن از چپ به راست
+    glow = document.createElement('canvas'); glow.width = ow; glow.height = oh; const q = glow.getContext('2d'), OFF = 4000; // فقط سایه‌ی درخشان لوگو
+    q.font = font; q.textAlign = 'center'; q.shadowOffsetX = OFF; q.shadowColor = 'rgba(190,0,16,.95)'; q.shadowBlur = fs * .3; q.fillText('NexusHub', ow / 2 - OFF, by);
+    q.shadowColor = 'rgba(100,0,8,.9)'; q.shadowBlur = fs * .9; q.fillText('NexusHub', ow / 2 - OFF, by);
+  }
+  function loop(now) {
+    introRAF = requestAnimationFrame(loop); if (!t0) t0 = last = now;
+    const T = now - t0, dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (phase === 0 && T >= T2) { build(); logo.style.transition = 'opacity .2s'; logo.style.opacity = 0; phase = 1; }
+    if (phase === 1 && T >= T3) { for (const p of P) { p.sx = p.x; p.sy = p.y; p.ra = (p.hx - minX) / spanX * 380 + p.r2 * 160; } phase = 2; }
+    if (phase === 2 && !solid && T >= TS) { solid = true; logo.style.transition = 'opacity .55s ease-out'; logo.style.opacity = 1; streak.classList.add('go'); cvs.style.transition = 'opacity .6s'; cvs.style.opacity = 0; }
+    if (!phase) return;
+    if (solid && T > TS + 700) { cancelAnimationFrame(introRAF); return; }
+    g.clearRect(0, 0, w, h);
+    g.globalAlpha = phase === 1 ? Math.max(0, 1 - (T - T2) / 1000) : Math.min(1, Math.max(0, (T - T3 - 400) / 1400)); g.drawImage(glow, gx, gy);
+    for (const p of P) {
+      if (phase === 1) { // فاز ۲: پراکندگی به شکل گرد و خاک، با وزش باد به سمت راست
+        const age = T - T2 - p.delay; if (age <= 0) continue; const k = age / p.life, s = age / 1000;
+        p.vx += 260 * dt; p.vy -= 25 * dt;
+        p.x += (p.vx + Math.sin(s * p.wf + p.wob) * 55) * dt; p.y += (p.vy + Math.cos(s * p.wf * .8 + p.wob) * 40) * dt;
+        p.a = k >= 1 ? 0 : Math.pow(1 - k, 1.4); p.b = k < .18 ? 0 : k < .5 ? 1 : 2;
+      } else { // فاز ۳: بازسازی نرم لوگو
+        const q = Math.min(1, Math.max(0, (T - T3 - p.ra) / 1500)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, sn = Math.sin(e * Math.PI);
+        p.x = p.sx + (p.hx - p.sx) * e + sn * p.sw; p.y = p.sy + (p.hy - p.sy) * e - sn * p.sw * .6; p.a = e; p.b = q < .45 ? 2 : q < .8 ? 1 : 0;
+      }
+    }
+    for (let b = 0; b < 3; b++) { g.fillStyle = COL[b]; for (const p of P) if (p.b === b && p.a > .02) { g.globalAlpha = p.a; g.fillRect(p.x, p.y, p.z, p.z); } }
+    g.globalAlpha = 1;
+  }
+  introRAF = requestAnimationFrame(loop);
+}
 
 /* ======================= شروع ======================= */
 document.body.style.overflow = 'hidden';
@@ -456,7 +558,7 @@ renderVideos(); renderSongs(); loadTrack(0, false);
 document.querySelectorAll('input[type=range]').forEach(paint);
 const st = store.get('nexushub-theme', 'horror'); setTheme(TEXT[st] ? st : 'horror');
 requestAnimationFrame(draw);
-setTimeout(endIntro, 3400);
+try { runIntro(); } catch (e) { $('#logo').style.opacity = 1; later(endIntro, 2000); }
 </script>
 </body>
 </html>
