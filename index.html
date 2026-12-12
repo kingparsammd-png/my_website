@@ -206,7 +206,7 @@ body.mpon{padding-bottom:150px}.compact.mpon{padding-bottom:108px}
 .sbox{width:min(760px,100%);max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 0 50px var(--glow)}
 .stop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border)}
 .stop b{font-family:var(--fh);font-size:1.4rem;font-weight:var(--hw);color:var(--accent)}.stop .sz{display:flex;align-items:center;gap:6px}.stop .sz button{padding:2px 10px;border:1px solid var(--border);border-radius:var(--r)}
-#sb{overflow-y:auto;padding:20px 24px 34px;font-family:var(--fb);font-size:var(--sfs,1.2rem);line-height:2.3;text-shadow:none}#sb p{margin-bottom:1.1em}
+#sb{overflow-y:auto;padding:22px 26px 40px;font-family:'Vazirmatn',system-ui,sans-serif;font-weight:400;font-size:var(--sfs,1.2rem);line-height:2.3;color:var(--text);text-shadow:none;-webkit-font-smoothing:antialiased}#sb p{max-width:68ch;margin:0 auto 1.2em}
 body.sopen #grain,body.sopen #dark,body.sopen #flash{display:none!important}
 /* ---- روشن شدن خودکار کارت وسط (گوشی؛ جایگزین hover) ---- */
 .card.lit{transform:scale(1.045);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px var(--glow),var(--shadow);z-index:3}
@@ -346,7 +346,7 @@ function renderSongs(q = '') {
 }
 function renderStories(q = '') {
   const list = STORIES.map((s, i) => ({ s, i })).filter(o => norm(o.s.title + ' ' + o.s.body).includes(norm(q)));
-  $('#tl').innerHTML = list.map(({ s, i }) => `<button class="card story rv" data-story="${i}"><span class="sti">📖</span><span class="info"><b>${esc(s.title)}</b><small>${esc(s.body.replace(/\s+/g, ' ').slice(0, 130))}…</small></span></button>`).join('');
+  $('#tl').innerHTML = list.map(({ s, i }) => `<button class="card story rv" data-story="${i}"><span class="sti">📖</span><span class="info"><b>${esc(s.title)}</b></span></button>`).join('');
   $('#te').textContent = STORIES.length ? 'داستانی با این نام پیدا نشد.' : 'لیست داستان‌ها خالیه.'; $('#te').hidden = list.length > 0; document.querySelectorAll('#tl .rv').forEach(reveal);
 }
 function markSongs() { document.querySelectorAll('.song').forEach(el => { const i = +el.dataset.i; el.classList.toggle('on', i === idx); el.querySelector('.sp').textContent = (i === idx && !au.paused) ? '❚❚' : '▶'; }); }
@@ -526,9 +526,9 @@ vv.addEventListener('loadedmetadata', () => { const t = +store.get('nexushub-pos
    هر چندتا فایل بگذارید همان‌ها نشان داده می‌شود و کد عوض نمی‌شود. (اگر ۱۰ شماره‌ی پشت‌سرهم خالی باشد، اسکن همان‌جا تمام می‌شود.) */
 const MEDIA = { max: 50, chunk: 10, video: { dir: 'videos', prefix: 'video', ext: 'mp4' }, song: { dir: 'music', prefix: 'song', ext: 'mp3' }, story: { dir: 'stories', prefix: 'story', ext: 'txt' }, cover: { video: 'covers/video.jpg', song: 'covers/music.jpg' } };
 const MODES = {
-  horror: { dir: 'horror', h1: 'به دنیای افسانه‌ای خوش آمدید', sub: 'چراغ‌ها خاموش می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.' },
-  sad: { dir: 'sad', h1: 'اینجا، دل‌های دلتنگ آرام می‌گیرند', sub: 'باران بی‌صدا می‌بارد و هیچ‌کس نیست که صدایت را بشنود. خاطره‌ها یکی‌یکی از تاریکی برمی‌گردند و دل، سنگین‌تر از همیشه است.' },
-  happy: { dir: 'happy', h1: 'بیا با هم خوش بگذرانیم!', sub: 'موسیقی شاد، ویدیوهای باحال و کلی انرژی مثبت؛ بساط سرگرمی پهن است. بشین و لذت ببر!' }
+  horror: { dir: 'horror', sw: 'داستان ترسناک', h1: 'به دنیای افسانه‌ای خوش آمدید', sub: 'چراغ‌ها خاموش می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.' },
+  sad: { dir: 'sad', sw: 'داستان غمگین', h1: 'اینجا، دل‌های دلتنگ آرام می‌گیرند', sub: 'باران بی‌صدا می‌بارد و هیچ‌کس نیست که صدایت را بشنود. خاطره‌ها یکی‌یکی از تاریکی برمی‌گردند و دل، سنگین‌تر از همیشه است.' },
+  happy: { dir: 'happy', sw: 'داستان زیبا', h1: 'بیا با هم خوش بگذرانیم!', sub: 'موسیقی شاد، ویدیوهای باحال و کلی انرژی مثبت؛ بساط سرگرمی پهن است. بشین و لذت ببر!' }
 };
 const LIB = {}; let libTok = 0; const FILE = location.protocol === 'file:', fileUrl = (m, k, n) => `${MODES[m].dir}/${MEDIA[k].dir}/${MEDIA[k].prefix}${n}.${MEDIA[k].ext}`;
 function mediaProbe(u, tag) { return new Promise(res => { const e = document.createElement(tag); e.preload = 'metadata'; e.muted = true; let tm; const done = ok => { clearTimeout(tm); e.onloadedmetadata = e.onerror = null; e.removeAttribute('src'); e.load(); res(ok); }; tm = setTimeout(() => done(false), 8000); e.onloadedmetadata = () => done(true); e.onerror = () => done(false); e.src = u; }); }
@@ -547,13 +547,21 @@ async function scan(m, k) { // ۱۰تا‌۱۰تا بررسی می‌کند و �
 function stopAll() { // هنگام عوض شدن حالت: همه‌چیز بسته می‌شود
   if (!vm.hidden) closeVideo(); closeStory(); au.pause(); au.removeAttribute('src'); tried = false; idx = 0; $('#mt').textContent = '—'; $('#ma').textContent = ''; $('#disc').innerHTML = ''; hideMp();
 }
+// شماره‌ی ترتیبی فارسی: اول، دوم، سوم، …، پنجاهم
+function faOrd(n) {
+  const U = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'], T = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'], D = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  if (n === 1) return 'اول'; if (n === 3) return 'سوم'; if (n === 30) return 'سی‌ام';
+  const t = Math.floor(n / 10), u = n % 10;
+  if (n > 20 && u === 3) return D[t] + ' و سوم';
+  return (n < 10 ? U[n] : n < 20 ? T[n - 10] : D[t] + (u ? ' و ' + U[u] : '')) + 'م';
+}
 const LIBP = {}; let libP = Promise.resolve();
 function buildLib(m) { // پوشه‌ی یک حالت فقط یک‌بار اسکن می‌شود
   return LIBP[m] || (LIBP[m] = (async () => {
     const [v, s, t] = await Promise.all([scan(m, 'video'), scan(m, 'song'), scan(m, 'story')]);
     const txt = await Promise.all(t.map(n => fetch(fileUrl(m, 'story', n)).then(r => r.ok ? r.text() : '').catch(() => '')));
     const d = MODES[m].dir, stories = [];
-    t.forEach((n, i) => { const L = txt[i].replace(/\r/g, '').trim().split('\n'); if (!L.join('').trim()) return; const first = L.shift().trim(), body = L.join('\n').trim(); stories.push(body ? { title: first, body } : { title: 'داستان ' + fd(n), body: first }); });
+    t.forEach((n, i) => { const body = txt[i].replace(/^\uFEFF/, '').replace(/\r/g, '').trim(); if (body) stories.push({ title: `${MODES[m].sw} ${faOrd(n)}`, body }); }); // عنوان‌ها: «داستان ترسناک اول»، «داستان غمگین دوم»، …
     LIB[m] = {
       v: v.map(n => ({ id: m + '-video' + n, title: 'ویدیوی ' + fd(n), src: fileUrl(m, 'video', n), cover: `${d}/${MEDIA.cover.video}` })),
       s: s.map(n => ({ id: m + '-song' + n, title: 'آهنگ ' + fd(n), artist: 'NexusHub', src: fileUrl(m, 'song', n), cover: `${d}/${MEDIA.cover.song}` })), t: stories
