@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="horror">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>نکسوس‌هاب | NexusHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;600;800&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============ تم‌ها ============ */
+[data-theme="sad"]{
+  --bg:#03050a;--bg2:#0a1220;--surface:rgba(10,16,30,.82);--text:#a9b6d0;--muted:#66769a;
+  --accent:#6485b8;--accent2:#27395a;--border:rgba(100,133,184,.26);--glow:rgba(100,133,184,.55);
+  --shadow:0 12px 40px rgba(0,0,0,.65);--ts:0 2px 14px rgba(0,0,0,.9);
+  --fh:'Aref Ruqaa','Amiri','Vazirmatn',serif;--fb:'Amiri','Vazirmatn',serif;--r:16px;--hw:400;--dur:1s;--img:blur(1.4px) brightness(.55) saturate(.25)}
+[data-theme="horror"]{
+  --bg:#000;--bg2:#2a0509;--surface:rgba(16,2,4,.82);--text:#e8d6d2;--muted:#b08580;
+  --accent:#d3101f;--accent2:#600610;--border:rgba(211,16,31,.45);--glow:rgba(211,16,31,.7);
+  --shadow:0 0 34px rgba(130,0,10,.4),0 12px 40px #000;--ts:0 0 16px #6a0000,0 3px 8px #000;
+  --fh:'Lalezar','Vazirmatn',sans-serif;--fb:'Vazirmatn',sans-serif;--r:3px;--hw:400;--dur:.5s;--img:brightness(.74) contrast(1.15) saturate(.75) sepia(.3) hue-rotate(-25deg)}
+[data-theme="happy"]{
+  --bg:#140a2a;--bg2:#3b1d73;--surface:rgba(34,16,70,.78);--text:#fff4ea;--muted:#d1b8ff;
+  --accent:#ffc83d;--accent2:#ff5fa2;--border:rgba(255,200,61,.35);--glow:rgba(255,95,162,.55);
+  --shadow:0 10px 30px rgba(10,0,40,.5);--ts:0 2px 10px rgba(20,0,60,.6);
+  --fh:'Baloo Bhaijaan 2','Vazirmatn',sans-serif;--fb:'Cairo','Vazirmatn',sans-serif;--r:26px;--hw:800;--dur:.7s;--img:brightness(1) saturate(1.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:'Vazirmatn',sans-serif;color:var(--text);min-height:100vh;padding-bottom:40px;line-height:2;text-shadow:var(--ts);
+  background:radial-gradient(circle at 80% 0%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;transition:background-color var(--dur),color var(--dur);overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-shadow:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:2}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}.desktop .wrap{max-width:1380px}
+/* جو و فضای هر تم */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity var(--dur)}
+[data-theme="sad"] body::before{opacity:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,5,.88) 100%)}
+[data-theme="horror"] body::before{opacity:1;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%);box-shadow:inset 0 0 140px rgba(120,0,8,.42);animation:edge 3.2s infinite}
+[data-theme="horror"] body::after{background:radial-gradient(circle at 50% 55%,rgba(150,0,12,.42),transparent 62%);animation:beat 3.2s infinite}
+[data-theme="sad"] body::after{opacity:1;background:radial-gradient(ellipse 60% 40% at 20% 80%,rgba(80,110,160,.2),transparent 70%),radial-gradient(ellipse 50% 35% at 80% 30%,rgba(60,90,140,.15),transparent 70%);animation:mist 26s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translate(4%,-3%) scale(1.15)}}
+@keyframes beat{0%,42%,100%{opacity:.04}8%{opacity:.9}16%{opacity:.2}26%{opacity:1}}
+@keyframes edge{0%,42%,100%{opacity:.55}8%{opacity:1}16%{opacity:.65}26%{opacity:1}}
+#grain{display:none;position:fixed;inset:-20%;z-index:1;pointer-events:none;opacity:.08;animation:gr .9s steps(5) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme="horror"] #grain{display:block}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* ============ هدر ============ */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(var(--surface),transparent 160%);border-bottom:1px solid var(--border);transition:background var(--dur)}
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 20px;max-width:1380px;margin:auto}
+.brand{font-family:var(--fh);font-size:1.6rem;font-weight:var(--hw);color:var(--accent);text-shadow:0 0 18px var(--glow)}
+nav{display:flex;gap:4px;flex:1}nav a{color:var(--text);text-decoration:none;padding:3px 14px;border-radius:var(--r);transition:.3s}nav a:hover{background:var(--border);color:#fff}
+.themes{display:flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:999px;background:rgba(0,0,0,.4)}
+.themes button{--c:#fff;--c2:#888;--g:rgba(255,255,255,.4);font-family:'Vazirmatn',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:5px 16px;border-radius:999px;color:var(--c);opacity:.72;transition:opacity .3s,background .3s,box-shadow .3s,color .3s;text-shadow:none}
+.themes button:hover{opacity:1}
+.themes button[data-t=horror]{--c:#ff3b4a;--c2:#7d0510;--g:rgba(255,40,60,.75)}.themes button[data-t=sad]{--c:#8db0ee;--c2:#27395a;--g:rgba(110,150,220,.65)}.themes button[data-t=happy]{--c:#ffc83d;--c2:#ff5fa2;--g:rgba(255,190,60,.75)}
+.themes button[aria-pressed="true"]{opacity:1;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 0 18px var(--g)}
+.themes button[data-t=horror][aria-pressed="true"]{animation:tfl 3s infinite}@keyframes tfl{0%,100%{box-shadow:0 0 18px var(--g)}48%{box-shadow:0 0 6px var(--g)}50%{box-shadow:0 0 26px var(--g)}52%{box-shadow:0 0 8px var(--g)}}
+.themes button[data-t=sad][aria-pressed="true"]{animation:tbr 4s ease-in-out infinite}@keyframes tbr{50%{box-shadow:0 0 8px var(--g);opacity:.88}}
+.themes button[data-t=happy][aria-pressed="true"]{animation:tbo 1.6s ease-in-out infinite}@keyframes tbo{50%{transform:translateY(-2px) scale(1.05)}}
+.clock{display:flex;flex-direction:column;align-items:center;padding:3px 16px;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(160deg,var(--surface),rgba(0,0,0,.35));box-shadow:0 0 16px var(--glow),inset 0 0 12px rgba(0,0,0,.4);font-size:.7rem;color:var(--muted);line-height:1.4}
+.clock b{font-size:1.55rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 14px var(--glow);font-variant-numeric:tabular-nums;line-height:1.2}
+.clock b i{font-style:normal;animation:cb 1s steps(2) infinite}@keyframes cb{50%{opacity:.15}}
+
+/* ============ محتوا ============ */
+.hero{text-align:center;padding:96px 0 54px}
+.hero h1{font-family:var(--fh);font-weight:var(--hw);font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.6;color:#fff}
+.desktop .hero h1{font-size:5rem}
+[data-theme="horror"] .hero h1{color:#ffd0d3;text-shadow:0 0 4px #ff9aa1,0 0 14px #ff1f33,0 0 32px #e00018,0 0 64px #b00012,0 0 120px #6a0009;animation:hum 3.2s linear infinite}
+[data-theme="horror"] .hero h1.dim{color:#c8434d;text-shadow:0 0 3px #ff2a3a,0 0 12px #a00012}
+[data-theme="horror"] .hero h1.off{color:#2a0407;text-shadow:0 0 1px rgba(150,0,14,.45)}
+[data-theme="horror"] .hero p{text-shadow:0 0 10px rgba(211,16,31,.35);animation:sf 5.5s linear infinite;transition:filter .08s}
+[data-theme="horror"] .hero p.dip{filter:brightness(.55)}
+@keyframes hum{0%,46%,56%,100%{filter:brightness(1)}48%{filter:brightness(.82)}50%{filter:brightness(1.12)}53%{filter:brightness(.94)}}
+@keyframes sf{0%,100%{opacity:1}12%{opacity:.8}14%{opacity:1}41%{opacity:1}42%{opacity:.45}43%{opacity:1}44%{opacity:.7}45%{opacity:1}78%{opacity:.88}80%{opacity:1}}
+.hero p{max-width:60ch;margin:12px auto 30px;color:var(--muted);font-size:1.08rem}
+[data-theme="sad"] .hero h1{color:#a9bde0;font-weight:700;text-shadow:0 0 28px rgba(100,133,184,.55),0 4px 18px #000;animation:weep 7s ease-in-out infinite}
+[data-theme="sad"] .hero p{font-family:'Amiri','Vazirmatn',serif;font-size:1.3rem;line-height:2.1;color:#7f90b3}
+[data-theme="sad"] .compact .hero p{font-size:1.05rem}
+.meta h3,.song .info b,.story .info b,nav a{font-family:var(--fb)}
+[data-theme="sad"] .meta h3,[data-theme="sad"] .song .info b,[data-theme="sad"] .story .info b,[data-theme="sad"] nav a,[data-theme="happy"] .meta h3,[data-theme="happy"] .song .info b,[data-theme="happy"] .story .info b,[data-theme="happy"] nav a{font-size:1.12em}
+@keyframes weep{0%,100%{opacity:.68;filter:blur(.7px)}50%{opacity:1;filter:blur(0)}}
+.search{display:flex;max-width:540px;margin:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.search input{flex:1;background:none;border:0;padding:12px 20px;font-size:1rem;outline:0}.search input::placeholder{color:var(--muted)}.search span{padding:12px 16px;color:var(--accent)}
+section{padding:34px 0}#music,#stories{content-visibility:auto;contain-intrinsic-size:auto 520px}
+h2{font-family:var(--fh);font-weight:var(--hw);font-size:2rem;color:var(--accent);margin-bottom:14px;text-shadow:0 0 20px var(--glow)}
+.rowv{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:24px 6px 30px;scrollbar-width:thin;scrollbar-color:var(--accent2) transparent}
+.rowv .card{flex:0 0 clamp(270px,26vw,380px);scroll-snap-align:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+@media(hover:hover){.card:hover{transform:scale(1.045);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px var(--glow),var(--shadow);z-index:3}}
+.vthumb{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent2),var(--bg2))}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--img);transition:filter .5s,transform .5s}
+.vthumb:hover img{filter:none;transform:scale(1.06)}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}.meta h3{font-size:1.05rem;font-weight:600}
+.songs{display:flex;flex-direction:column;gap:12px}
+.song{display:flex;align-items:center;gap:14px;padding:10px 14px}.song.on{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
+.sc{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--accent),var(--bg2));overflow:hidden;position:relative}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--img)}
+.song .info{flex:1;min-width:0}.song .info b{display:block}.song .info small{color:var(--muted)}
+.sp{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 0 14px var(--glow)}
+.empty{color:var(--muted);padding:20px 0;font-family:var(--fh);font-size:1.25rem}footer{text-align:center;color:var(--muted);padding:30px 18px;font-size:.9rem}
+
+/* ============ اسلایدرها (رنج) ============ */
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;margin:0;padding:0;background:transparent;direction:ltr;cursor:pointer;
+  --p:0%;--v:0;--tw:18px;--track:rgba(255,255,255,.16);--fill:calc(var(--tw)/2 + (100% - var(--tw))*var(--v))}
+input[type=range]:focus{outline:none}input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--fill),var(--track) var(--fill))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,var(--accent) 75%);box-shadow:0 0 0 3px rgba(255,255,255,.1),0 0 10px 2px var(--accent),0 0 24px var(--glow);transition:transform .15s}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,var(--accent) 75%);box-shadow:0 0 0 3px rgba(255,255,255,.1),0 0 10px 2px var(--accent),0 0 24px var(--glow)}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+
+/* ============ پخش‌کننده ویدیو ============ */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px;animation:fi .3s}.modal[hidden]{display:none}
+.vbox{width:min(980px,100%);max-height:96vh;display:flex;flex-direction:column;background:#000;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 0 50px var(--glow)}
+.vtop{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--bg2)}
+#vv{width:100%;flex:1;min-height:0;max-height:70vh;display:block;background:#000;object-fit:contain;cursor:pointer}
+.vbox:fullscreen,.vbox:-webkit-full-screen{max-height:none;width:100%;border-radius:0}.vbox:fullscreen #vv,.vbox:-webkit-full-screen #vv{max-height:none}
+.vctl{direction:ltr;padding:6px 14px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:2px}
+.bar{position:relative;height:24px;cursor:pointer;touch-action:none;display:flex;align-items:center}
+.tr{position:absolute;left:0;right:0;height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}.tr i{position:absolute;left:0;top:0;bottom:0;width:0}
+#vbf{background:rgba(255,255,255,.2)}#vfl{background:var(--accent)}
+#vth{position:absolute;top:50%;left:0;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 25%,var(--accent) 60%);box-shadow:0 0 0 3px var(--glow),0 0 14px var(--glow);transform:translate(-50%,-50%)}
+.row{display:flex;align-items:center;gap:10px}.row button{font-size:1.2rem;padding:2px 8px}
+#vtm{font-size:.85rem;font-variant-numeric:tabular-nums;flex:1}.vol{width:90px}
+
+/* ============ پخش‌کننده موسیقی ============ */
+#mp{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(1000px,calc(100% - 20px));z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 20px;
+  background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r);--b:0;
+  box-shadow:0 0 calc(12px + var(--b)*34px) rgba(0,0,0,.6),0 0 calc(var(--b)*26px) var(--glow),0 0 0 1px var(--border)}
+.disc{width:52px;height:52px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--bg2));border:2px solid var(--accent);box-shadow:0 0 calc(8px + var(--b)*22px) var(--glow);animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.on{animation-play-state:running}.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#eqc{width:50px;height:34px;flex:none}
+.mi{min-width:100px;flex:1}.mi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--muted)}
+.mc{display:flex;align-items:center;gap:6px;direction:ltr}.mc button{font-size:1.1rem;width:38px;height:38px;border-radius:50%}
+.mc .big{background:var(--accent);color:#fff;font-size:1.2rem;width:46px;height:46px;box-shadow:0 0 16px var(--glow)}
+.mseek{display:flex;align-items:center;gap:8px;flex:2;min-width:200px;font-size:.78rem;color:var(--muted)}.mseek input{flex:1}
+.mvol{display:flex;align-items:center;gap:6px}.mvol input{width:84px}
+
+/* ============ موبایل / صفحه کوچک (خودکار) ============ */
+.compact{padding-bottom:30px}
+.compact .hbar{padding:8px 12px;gap:2px 10px}.compact .brand{font-size:1.25rem}.compact .themes{margin-inline-start:auto}
+.compact .themes button{padding:2px 10px;font-size:.78rem}
+.compact nav{order:3;width:100%;flex:none;justify-content:space-between;overflow-x:auto}.compact nav a{padding:0 10px;font-size:.9rem;white-space:nowrap}
+.compact .clock{order:4;width:100%;flex-direction:row;justify-content:space-between;padding:2px 12px;font-size:.72rem}.compact .clock b{font-size:1.15rem}
+.compact .wrap{padding:0 12px}.compact .hero{padding:44px 0 26px}.compact .hero h1{font-size:1.9rem}.compact .hero p{font-size:.95rem}
+.compact h2{font-size:1.5rem}.compact .rowv .card{flex-basis:78vw}
+.compact .song{padding:8px 10px;gap:10px}.compact .sc{width:44px;height:44px}
+.compact #mp{bottom:6px;width:calc(100% - 12px);padding:7px 10px 6px;gap:2px 8px;border-radius:14px}
+.compact .disc{width:38px;height:38px}.compact #eqc{width:38px;height:26px}
+.compact .mi b{font-size:.85rem}.compact .mi small{font-size:.72rem}
+.compact #pv,.compact .mvol,.compact .mseek span{display:none}
+.compact .mc button{width:34px;height:34px}.compact .mc .big{width:40px;height:40px}
+.compact .mseek{order:5;flex-basis:100%;min-width:0}.compact .vol{width:60px}
+
+/* ============ حالت سینمایی ویدیو + جزئیات ترسناک ============ */
+*{-webkit-tap-highlight-color:transparent}
+.vbox{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}#vv{outline:none}
+.vbox.cine .vtop,.vbox.cine .vctl{transition-duration:.25s}
+body.vopen #grain,body.vopen #dark{display:none!important}body.vopen::before,body.vopen::after{animation-play-state:paused}
+.row a{color:inherit;text-decoration:none;font-size:1.2rem;padding:2px 8px;border-radius:var(--r)}.row .tx{font-size:.85rem;white-space:nowrap}
+.vbox.cine{position:fixed;inset:0;z-index:5;width:100vw;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none}
+.vbox.cine #vv{max-height:none;height:100%}
+.vbox.cine .vtop,.vbox.cine .vctl{position:absolute;left:0;right:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .35s}
+.vbox.cine .vtop{top:0;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(rgba(0,0,0,.85),transparent)}
+.vbox.cine .vctl{bottom:0;padding-bottom:max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.vbox.cine.show .vtop,.vbox.cine.show .vctl{opacity:1;pointer-events:auto}
+.vbox.cine #vf{display:none}.vbox.cine:not(.show){cursor:none}
+.vbox.cine.rot{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+#dark,#flash{position:fixed;inset:0;pointer-events:none;display:none}
+[data-theme="horror"] #dark{display:block;z-index:4;background:radial-gradient(circle 330px at var(--mx,50%) var(--my,40%),transparent 0,rgba(0,0,0,.1) 55%,rgba(0,0,0,.36) 100%)}
+[data-theme="horror"] #flash{display:block;z-index:5;background:#ff2a2a;opacity:0;mix-blend-mode:screen}#flash.on{opacity:.28}
+[data-theme="horror"] h2{animation:h2f 6s infinite}@keyframes h2f{0%,100%,38%,41%{opacity:1}39%{opacity:.35}40%{opacity:.8}70%{opacity:1}71%{opacity:.5}72%{opacity:1}}
+[data-theme="horror"] .card:hover{animation:jit .25s 2}@keyframes jit{50%{transform:scale(1.045) translateX(2px)}}
+
+/* ============ اینترو سینمایی ============ */
+#intro{position:fixed;inset:0;z-index:300;cursor:pointer;background:radial-gradient(circle at 50% 50%,#1c0004 0%,#000 70%);transition:opacity 1s,visibility 1s,transform 1.2s}
+#intro.out{opacity:0;visibility:hidden;transform:scale(1.3)}#ic{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* ---- نوار موسیقی: فقط هنگام پخش ---- */
+body.mpon{padding-bottom:150px}.compact.mpon{padding-bottom:108px}
+#mp{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s,visibility 0s}
+#mp.tuck{transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s,visibility 0s .6s}
+/* ---- کنترل‌های ویدیو: چیدمان انعطاف‌پذیر + منوی سرعت ---- */
+.row{flex-wrap:wrap;gap:6px 8px}#vtm{min-width:92px}
+.spw{position:relative;display:inline-block}
+.spm{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:96px;max-height:min(280px,50vh);overflow-y:auto;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:4px;z-index:9;box-shadow:var(--shadow),0 0 18px var(--glow)}
+.spm[hidden]{display:none}
+.spm button{display:block;width:100%;padding:6px 14px;font-size:.9rem;text-align:center;border-radius:calc(var(--r)/2)}.spm button:hover{background:var(--border)}.spm button.on{background:var(--accent);color:#fff}
+.compact .row button,.compact .row .tx{font-size:.8rem;padding:2px 6px}.compact .row #vp{font-size:1.3rem}
+.compact #vdl{font-size:0}.compact #vdl::before{content:"⬇";font-size:1.15rem}
+.compact .vctl{padding:4px 10px max(8px,env(safe-area-inset-bottom))}
+/* ---- حالت Happy ---- */
+[data-theme="happy"] body::before{opacity:1;background:radial-gradient(ellipse 50% 40% at 15% 10%,rgba(255,95,162,.28),transparent 70%),radial-gradient(ellipse 50% 40% at 90% 20%,rgba(56,210,255,.22),transparent 70%)}
+[data-theme="happy"] body::after{opacity:1;background:radial-gradient(ellipse 60% 45% at 70% 95%,rgba(255,200,61,.22),transparent 70%);animation:mist 18s ease-in-out infinite alternate}
+[data-theme="happy"] .hero h1{background:linear-gradient(90deg,#ffc83d,#ff5fa2,#38d2ff,#ffc83d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:rb 6s linear infinite}@keyframes rb{to{background-position:300% 0}}
+[data-theme="happy"] .hero p{font-family:var(--fb);font-size:1.3rem;line-height:2.1;color:#ffe3f1}[data-theme="happy"] .compact .hero p{font-size:1.08rem}
+/* ---- داستان‌ها + خواندن ---- */
+.story{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;text-align:start;cursor:pointer;color:inherit}
+.story .info{flex:1;min-width:0;display:block}.story .info b{display:block}.story .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);text-shadow:none}
+.sti{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,var(--accent),var(--bg2))}
+.sbox{width:min(760px,100%);max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 0 50px var(--glow)}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border)}
+.stop b{font-family:var(--fh);font-size:1.4rem;font-weight:var(--hw);color:var(--accent)}.stop .sz{display:flex;align-items:center;gap:6px}.stop .sz button{padding:2px 10px;border:1px solid var(--border);border-radius:var(--r)}
+#sb{overflow-y:auto;padding:22px 26px 40px;font-family:'Vazirmatn',system-ui,sans-serif;font-weight:400;font-size:var(--sfs,1.2rem);line-height:2.3;color:var(--text);text-shadow:none;-webkit-font-smoothing:antialiased}#sb p{max-width:68ch;margin:0 auto 1.2em}
+body.sopen #grain,body.sopen #dark,body.sopen #flash{display:none!important}
+/* ---- روشن شدن خودکار کارت وسط (گوشی؛ جایگزین hover) ---- */
+.card.lit{transform:scale(1.045);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px var(--glow),var(--shadow);z-index:3}
+.card.lit .vthumb img{filter:none;transform:scale(1.06)}
+@media(hover:none){#dark{display:none!important}}
+/* ---- قفل حالت سینمایی ---- */
+#vul,#vlk{display:none}.vbox.cine #vlk{display:inline-flex}
+.vbox.cine #vul{display:grid;place-items:center;position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid var(--accent);font-size:1.7rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.vbox.lock .vtop,.vbox.lock .vctl{display:none}.vbox.lock{cursor:none}.vbox.lock.ulk #vul{opacity:1;pointer-events:auto}
+/* ---- سبک‌سازی برای گوشی ---- */
+.compact{text-shadow:none;--shadow:0 6px 18px rgba(0,0,0,.55)}
+.compact header,.compact #mp{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2)}
+.compact #grain,.compact #flash{display:none!important}.compact::before,.compact::after{animation:none!important}
+[data-theme="horror"] .compact::after{opacity:.3}[data-theme="sad"] .compact{--img:brightness(.55) saturate(.25)}
+.compact .themes button{padding:4px 10px;font-size:.62rem;letter-spacing:.1em}.compact .sbox{max-height:100dvh;height:100dvh;border-radius:0}.compact .modal{padding:0}
+body.rise main,body.rise footer{animation:rise 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(70px)}}
+#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:400;background:var(--accent);color:#fff;padding:8px 20px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.4s;max-width:90%;text-align:center}#toast.show{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fi{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas><div id="grain" aria-hidden="true"></div><div id="dark" aria-hidden="true"></div><div id="flash" aria-hidden="true"></div>
+
+<div id="intro" aria-hidden="true"><canvas id="ic"></canvas></div>
+
+<header>
+  <div class="hbar">
+    <div class="brand">NexusHub</div>
+    <nav><a href="#home">خانه</a><a href="#videos">ویدیوها</a><a href="#music">موسیقی</a><a href="#stories">داستان‌ها</a></nav>
+    <div class="themes" role="group" aria-label="Mode">
+      <button data-t="horror" aria-pressed="true">Horror</button>
+      <button data-t="sad" aria-pressed="false">Sad</button>
+      <button data-t="happy" aria-pressed="false">Happy</button>
+    </div>
+    <div class="clock"><span id="date"></span><b id="time"></b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="home">
+    <h1 id="ttl">به دنیای افسانه‌ای خوش آمدید</h1>
+    <p id="sub"></p>
+    <div class="search"><input id="q" type="search" placeholder="جستجو در ویدیوها و آهنگ‌ها..." aria-label="جستجو"><span>🔍</span></div>
+  </div>
+  <section id="videos"><h2 class="rv">ویدیوها</h2><div class="rowv" id="vg"></div><p class="empty" id="ve" hidden></p></section>
+  <section id="music"><h2 class="rv">موسیقی</h2><div class="songs" id="sl"></div><p class="empty" id="se" hidden></p></section>
+  <section id="stories"><h2 class="rv">داستان‌ها</h2><div class="songs" id="tl"></div><p class="empty" id="te" hidden></p></section>
+</main>
+<footer>ساخته‌شده برای شب‌های بلند و خاطره‌های دور — NexusHub</footer>
+
+<div class="modal" id="vm" hidden role="dialog" aria-modal="true" aria-label="پخش ویدیو">
+  <div class="vbox" id="vbox"><button id="vul" aria-label="باز کردن قفل">🔓</button>
+    <div class="vtop"><b id="vt"></b><button id="vx" aria-label="بستن" style="font-size:1.4rem">✕</button></div>
+    <video id="vv" playsinline preload="auto"></video>
+    <div class="vctl">
+      <div class="bar" id="vbar" role="slider" aria-label="نوار زمان" tabindex="0"><div class="tr"><i id="vbf"></i><i id="vfl"></i></div><div id="vth"></div></div>
+      <div class="row">
+        <button id="vp" aria-label="پخش/توقف">▶</button><span id="vtm">00:00 / 00:00</span>
+        <span class="spw"><button id="vsp" class="tx" aria-label="سرعت پخش">۱×</button><div id="spm" class="spm" hidden></div></span><button id="vrp" class="tx" aria-label="حالت پایان ویدیو">⏹</button><a id="vdl" class="tx" download title="دانلود ویدیو">⬇ دانلود</a><button id="vcin" class="tx" title="حالت سینمایی">🎬 سینمایی</button><button id="vlk" class="tx" aria-label="قفل صفحه">🔒 قفل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="sm" hidden role="dialog" aria-modal="true" aria-label="خواندن داستان"><div class="sbox"><div class="stop"><b id="stt"></b><span class="sz"><button id="szm" aria-label="کوچک‌تر">A−</button><button id="szp" aria-label="بزرگ‌تر">A+</button><button id="sx" aria-label="بستن" style="font-size:1.3rem;margin-inline-start:8px">✕</button></span></div><article id="sb"></article></div></div>
+
+<div id="mp" class="tuck">
+  <div class="disc" id="disc"></div>
+  <canvas id="eqc" width="100" height="68" aria-hidden="true"></canvas>
+  <div class="mi"><b id="mt">—</b><small id="ma"></small></div>
+  <div class="mc"><button id="pv" aria-label="قبلی">⏮</button><button id="pp" class="big" aria-label="پخش/توقف">▶</button><button id="nx" aria-label="بعدی">⏭</button><button id="rp" aria-label="حالت تکرار">🔁</button></div>
+  <div class="mseek"><span id="mc">۰:۰۰</span><input type="range" id="ms" min="0" max="1000" value="0" aria-label="جلو و عقب آهنگ"><span id="md">۰:۰۰</span></div>
+    <audio id="au" preload="metadata"></audio>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* لیست‌ها خودکار از پوشه‌ی هر حالت خوانده می‌شوند (راهنمای پوشه‌ها: بخش «ساختار پوشه‌ها» پایین‌تر) */
+let VIDEOS = [], SONGS = [], STORIES = [];
+
+/* ======================= ابزارها ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+const fd = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const p2 = n => String(n).padStart(2, '0');
+function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return fd((h ? h + ':' : '') + p2(m) + ':' + p2(s)); }
+let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// پر کردن خط اسلایدر: --p (درصد) و --v (عدد ۰ تا ۱) را همیشه از روی مقدار واقعی می‌نویسد
+const paint = el => {
+  const mn = +el.min || 0, mx = el.max === '' ? 100 : +el.max; let r = (+el.value - mn) / ((mx - mn) || 1);
+  r = isFinite(r) ? Math.min(1, Math.max(0, r)) : 0;
+  el.style.setProperty('--p', r * 100 + '%'); el.style.setProperty('--v', r);
+};
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if (e.target.type === 'range') paint(e.target); }));
+addEventListener('pageshow', () => document.querySelectorAll('input[type=range]').forEach(paint));
+
+/* ======================= تشخیص خودکار دستگاه ======================= */
+const mob = !!(navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) || (matchMedia('(pointer:coarse)').matches && innerWidth < 1024);
+function fit() { const b = document.body; b.classList.add(mob ? 'mobile' : 'desktop'); b.classList.toggle('compact', mob || innerWidth < 700); }
+fit(); const LITE = mob || innerWidth < 700; // گوشی: افکت‌های سبک‌تر
+
+/* ======================= ساعت و تاریخ شمسی ======================= */
+const dF = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+const tF = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+function tick() { // فقط ساعت و دقیقه؛ هر دقیقه یک‌بار به‌روز می‌شود
+  const d = new Date(), pt = tF.formatToParts(d), g = t => (pt.find(x => x.type === t) || {}).value || '';
+  $('#date').textContent = dF.format(d); $('#time').innerHTML = g('hour') + '<i>:</i>' + g('minute'); setTimeout(tick, (60 - d.getSeconds()) * 1000 - d.getMilliseconds() + 30);
+}
+tick();
+
+/* ======================= رندر کارت‌ها ======================= */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 }) : null;
+const reveal = el => io ? io.observe(el) : el.classList.add('in');
+function renderVideos(q = '') {
+  const list = VIDEOS.filter(v => norm(v.title).includes(norm(q)));
+  $('#vg').innerHTML = list.map(v => `
+    <article class="card rv">
+      <button class="vthumb" data-open="${esc(v.id)}" aria-label="پخش ${esc(v.title)}">${v.cover ? `<img src="${esc(v.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<span class="pl">▶</span></button>
+      <div class="meta"><h3>${esc(v.title)}</h3></div>
+    </article>`).join('');
+  $('#ve').textContent = VIDEOS.length ? 'ویدیویی با این نام پیدا نشد.' : 'لیست ویدیوها خالیه.'; $('#ve').hidden = list.length > 0; document.querySelectorAll('#vg .rv').forEach(reveal); requestAnimationFrame(litRow);
+}
+function renderSongs(q = '') {
+  const list = SONGS.map((s, i) => ({ s, i })).filter(o => norm(o.s.title + ' ' + o.s.artist).includes(norm(q)));
+  $('#sl').innerHTML = list.map(({ s, i }) => `
+    <div class="card song rv" data-i="${i}">
+      <div class="sc">${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
+      <div class="info"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div>
+      <button class="sp" data-song="${i}" aria-label="پخش ${esc(s.title)}">▶</button>
+    </div>`).join('');
+  $('#se').textContent = SONGS.length ? 'آهنگی با این نام پیدا نشد.' : 'لیست موسیقی‌ها خالیه.'; $('#se').hidden = list.length > 0; document.querySelectorAll('#sl .rv').forEach(reveal); markSongs();
+}
+function renderStories(q = '') {
+  const list = STORIES.map((s, i) => ({ s, i })).filter(o => norm(o.s.title + ' ' + o.s.body).includes(norm(q)));
+  $('#tl').innerHTML = list.map(({ s, i }) => `<button class="card story rv" data-story="${i}"><span class="sti">📖</span><span class="info"><b>${esc(s.title)}</b></span></button>`).join('');
+  $('#te').textContent = STORIES.length ? 'داستانی با این نام پیدا نشد.' : 'لیست داستان‌ها خالیه.'; $('#te').hidden = list.length > 0; document.querySelectorAll('#tl .rv').forEach(reveal);
+}
+function markSongs() { document.querySelectorAll('.song').forEach(el => { const i = +el.dataset.i; el.classList.toggle('on', i === idx); el.querySelector('.sp').textContent = (i === idx && !au.paused) ? '❚❚' : '▶'; }); }
+document.querySelectorAll('h2.rv').forEach(reveal);
+
+/* ======================= Web Audio: اکولایزر ۵ میله‌ای نرم ======================= */
+let AC, an, fdata, eqIdx = [[1, 3], [3, 7], [7, 18], [18, 50], [50, 140]];
+function getCtx() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } return AC; }
+function initEq() {
+  if (an || location.protocol === 'file:') return; // روی file:// مرورگر اجازه تحلیل صدا نمی‌دهد (اکولایزر جایگزین کار می‌کند)
+  try { const u = au.getAttribute('src'); if (u && new URL(u, location.href).origin !== location.origin) return; } catch (e) { return; } // منبع cross-origin بدون CORS صدا را بی‌صدا می‌کند
+  try {
+    const c = getCtx(), s = c.createMediaElementSource(au); an = c.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .6; an.minDecibels = -90; an.maxDecibels = -12;
+    s.connect(an); an.connect(c.destination); fdata = new Uint8Array(an.frequencyBinCount);
+    const hz = c.sampleRate / an.fftSize, ix = f => Math.min(fdata.length - 1, Math.max(1, Math.round(f / hz)));
+    const ed = [40, 116, 334, 966, 2790, 8000]; // لبه‌ی باندها با فاصله‌ی لگاریتمی: باس تا زیر
+    eqIdx = [0, 1, 2, 3, 4].map(i => [ix(ed[i]), Math.max(ix(ed[i]) + 1, ix(ed[i + 1]))]);
+  } catch (e) { an = null; }
+}
+const ec = $('#eqc'), ex = ec.getContext('2d'), mpEl = $('#mp'), EQ_N = 5, eqV = new Float32Array(EQ_N);
+let eqRun = false, eqLast = 0, eqBass = 0, accent = '#d3101f';
+const eqEnv = Array.from({ length: 5 }, () => ({ pk: .3, fl: 0 })), EQ_UP = 140, EQ_DOWN = 210; // ثابت زمانی (ms): صعود سریع‌تر، نزول سنگین‌تر ≈ ۰٫۵ ثانیه
+function pill(c, x, y, w, h) { const r = Math.min(w, h) / 2; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill(); }
+function eqFrame(now) {
+  const dt = Math.min(64, Math.max(1, now - (eqLast || now - 16))); eqLast = now;
+  const playing = !au.paused, tg = [0, 0, 0, 0, 0]; let bass = 0;
+  if (playing && an) {
+    an.getByteFrequencyData(fdata); bass = (fdata[1] + fdata[2] + fdata[3] + fdata[4]) / 1020;
+    for (let i = 0; i < EQ_N; i++) {
+      const [a, b] = eqIdx[i]; let sum = 0; for (let k = a; k < b; k++) sum += fdata[k];
+      const v = sum / (b - a) / 255, e = eqEnv[i]; // نرمال‌سازی نسبت به قله و میانگین خودِ هر باند، تا میله‌ها هرگز به سقف نچسبند
+      e.pk = Math.max(v, e.pk - dt * .00012); e.fl += (v - e.fl) * (1 - Math.exp(-dt / 1500));
+      tg[i] = Math.pow(Math.min(1, Math.max(0, (v - e.fl * .85) / Math.max(.12, e.pk - e.fl * .85))), 1.6);
+    }
+  } else if (playing) { // جایگزین وقتی آنالایزر در دسترس نیست (مثلاً file://)
+    const t = now / 1000; bass = Math.pow(Math.max(0, Math.sin(t * 10.7)), 3);
+    for (let i = 0; i < EQ_N; i++) tg[i] = Math.min(1, .22 + .3 * (.5 + .5 * Math.sin(t * (1.3 + i * .55) + i * 1.9)) + .38 * bass * (1 - i * .16));
+  }
+  eqBass += (bass - eqBass) * (1 - Math.exp(-dt / 90));
+  let top = 0;
+  for (let i = 0; i < EQ_N; i++) { eqV[i] += (tg[i] - eqV[i]) * (1 - Math.exp(-dt / (tg[i] > eqV[i] ? EQ_UP : EQ_DOWN))); if (eqV[i] > top) top = eqV[i]; } // lerp مستقل از نرخ فریم
+  const w = ec.width, h = ec.height, pad = 6, bw = 13, gap = (w - pad * 2 - bw * EQ_N) / (EQ_N - 1), maxH = h - 8;
+  ex.clearRect(0, 0, w, h); ex.fillStyle = accent; ex.shadowColor = accent; ex.shadowBlur = 10; ex.globalAlpha = playing ? 1 : Math.min(1, top * 6);
+  for (let i = 0; i < EQ_N; i++) { const bh = bw + eqV[i] * (maxH - bw); pill(ex, pad + i * (bw + gap), h - 3 - bh, bw, bh); }
+  ex.globalAlpha = 1; mpEl.style.setProperty('--b', Math.pow(eqBass, 2).toFixed(2));
+  if (playing || top > .004) requestAnimationFrame(eqFrame); else { eqRun = false; eqBass = 0; mpEl.style.setProperty('--b', 0); ex.clearRect(0, 0, w, h); }
+}
+function startEq() { if (!eqRun) { eqRun = true; eqLast = 0; requestAnimationFrame(eqFrame); } }
+
+/* ======================= پخش‌کننده موسیقی ======================= */
+const au = $('#au'); let idx = 0, tried = false; au.volume = .8;
+function loadTrack(i, play) {
+  if (!SONGS.length) return;
+  idx = (i + SONGS.length) % SONGS.length; const s = SONGS[idx];
+  au.src = s.src; $('#mt').textContent = s.title; $('#ma').textContent = s.artist;
+  $('#disc').innerHTML = s.cover ? `<img src="${esc(s.cover)}" alt="" onerror="this.remove()">` : '';
+  $('#ms').value = 0; paint($('#ms')); $('#mc').textContent = fmt(0); $('#md').textContent = fmt(0);
+  if (play) { tried = true; initEq(); au.play().catch(() => {}); }
+  syncUI();
+}
+function syncUI() { const p = !au.paused; $('#pp').textContent = p ? '❚❚' : '▶'; $('#disc').classList.toggle('on', p); markSongs(); }
+function togglePlay() { tried = true; if (au.paused) { initEq(); if (!au.src) loadTrack(idx, false); au.play().catch(() => toast('فایل آهنگ پیدا نشد. مسیر آن را در آرایه SONGS بررسی کنید.')); } else au.pause(); }
+$('#pp').onclick = togglePlay; $('#nx').onclick = () => loadTrack(idx + 1, true);
+$('#pv').onclick = () => (au.currentTime > 4 ? (au.currentTime = 0) : loadTrack(idx - 1, true));
+let seeking = false; $('#ms').addEventListener('pointerdown', () => seeking = true); ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, () => seeking = false));
+$('#ms').oninput = e => { paint(e.target); if (isFinite(au.duration)) { au.currentTime = au.duration * e.target.value / 1000; $('#mc').textContent = fmt(au.currentTime); } };
+au.addEventListener('play', () => { if (AC && AC.state === 'suspended') AC.resume(); syncUI(); startEq(); showMp(); });
+au.addEventListener('pause', () => { syncUI(); armMp(); });
+// نوار موسیقی فقط وقتی آهنگ پخش می‌شود دیده می‌شود؛ بعد از توقف، ۳ ثانیه بعد پایین می‌رود
+let mpT, mpIn = false; const hov = matchMedia('(hover:hover)').matches;
+function showMp() { clearTimeout(mpT); mpEl.classList.remove('tuck'); document.body.classList.add('mpon'); }
+function hideMp() { clearTimeout(mpT); mpIn = false; mpEl.classList.add('tuck'); document.body.classList.remove('mpon'); }
+function armMp() { clearTimeout(mpT); if (!au.paused || mpIn) return; mpT = setTimeout(hideMp, 3000); }
+mpEl.addEventListener('pointerenter', () => { if (hov) { mpIn = true; clearTimeout(mpT); } });
+mpEl.addEventListener('pointerleave', () => { mpIn = false; armMp(); });
+mpEl.addEventListener('pointerdown', () => { mpIn = true; clearTimeout(mpT); });
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { if (!mpIn) return; mpIn = hov && mpEl.matches(':hover'); armMp(); }));
+// حالت پایان آهنگ: پشت‌سرهم / تکرار همین آهنگ / توقف
+let aEnd = store.get('nexushub-aend', 'all'); const AEND = { all: ['🔁', 'پخش پشت‌سرهم'], one: ['🔂', 'تکرار همین آهنگ'], off: ['⏹', 'توقف بعد از هر آهنگ'] };
+if (!AEND[aEnd]) aEnd = 'all'; $('#rp').textContent = AEND[aEnd][0];
+$('#rp').onclick = () => { const k = Object.keys(AEND); aEnd = k[(k.indexOf(aEnd) + 1) % k.length]; store.set('nexushub-aend', aEnd); $('#rp').textContent = AEND[aEnd][0]; toast(AEND[aEnd][1]); };
+au.addEventListener('ended', () => { if (aEnd === 'one') { au.currentTime = 0; au.play().catch(() => {}); } else if (aEnd === 'all') loadTrack(idx + 1, true); });
+au.addEventListener('error', () => { if (tried && au.getAttribute('src')) toast('فایل آهنگ پیدا نشد: ' + au.getAttribute('src')); });
+au.addEventListener('loadedmetadata', () => $('#md').textContent = fmt(au.duration));
+au.addEventListener('timeupdate', () => { $('#mc').textContent = fmt(au.currentTime); if (!seeking && isFinite(au.duration) && au.duration > 0) { $('#ms').value = au.currentTime / au.duration * 1000; paint($('#ms')); } });
+
+/* ======================= پخش‌کننده ویدیو ======================= */
+const vm = $('#vm'), vv = $('#vv'), bar = $('#vbar'); let drag = false, dragR = 0;
+const dur = () => (isFinite(vv.duration) && vv.duration > 0 ? vv.duration : 0);
+function paintBar(r) { r = Math.min(1, Math.max(0, r || 0)); $('#vfl').style.width = r * 100 + '%'; $('#vth').style.left = r * 100 + '%'; }
+function paintTime(cur) { $('#vtm').textContent = fmt(cur) + ' / ' + fmt(dur()); }
+function paintBuf() { const d = dur(); let e = 0; try { if (d && vv.buffered.length) e = vv.buffered.end(vv.buffered.length - 1) / d; } catch (x) {} $('#vbf').style.width = Math.min(1, e) * 100 + '%'; }
+function refresh() { if (drag) return; const d = dur(); paintBar(d ? vv.currentTime / d : 0); paintTime(vv.currentTime); paintBuf(); }
+function openVideo(id) {
+  const v = VIDEOS.find(x => x.id === id); if (!v) return; curVid = id;
+  au.pause(); $('#vt').textContent = v.title; const dl = $('#vdl'); dl.href = v.src; dl.setAttribute('download', v.src.split('/').pop() || v.title); vv.playbackRate = 1; $('#vsp').textContent = '۱×'; $('#spm').hidden = true; paintBar(0); paintTime(0); $('#vbf').style.width = '0';
+  vm.hidden = false; document.body.classList.add('vopen'); document.body.style.overflow = 'hidden'; vLoad(v.src); $('#vx').focus();
+}
+function closeVideo() {
+  exitCinema(true);
+  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  clearTimeout(vWD); vSrc = ''; $('#spm').hidden = true; vv.pause(); vv.removeAttribute('src'); vv.load(); vm.hidden = true; document.body.classList.remove('vopen'); document.body.style.overflow = ''; drag = false;
+}
+const vTog = () => vv.paused ? vv.play().catch(() => {}) : vv.pause();
+$('#vx').onclick = closeVideo; $('#vp').onclick = vTog; vv.onclick = () => cine ? (locked ? showUl() : vbx.classList.contains('show') ? vbx.classList.remove('show') : showCtl()) : vTog();
+vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
+vv.addEventListener('play', () => $('#vp').textContent = '❚❚');
+['pause', 'ended'].forEach(ev => vv.addEventListener(ev, () => $('#vp').textContent = '▶'));
+['timeupdate', 'loadedmetadata', 'durationchange', 'seeked', 'progress'].forEach(ev => vv.addEventListener(ev, refresh));
+vv.addEventListener('error', () => { if (vv.getAttribute('src') && !vm.hidden) vRetry(); });
+const ratio = e => { const b = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, vbx.classList.contains('rot') ? (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width)); };
+bar.addEventListener('pointerdown', e => { if (!dur()) return; drag = true; bar.setPointerCapture(e.pointerId); dragR = ratio(e); paintBar(dragR); paintTime(dragR * dur()); });
+bar.addEventListener('pointermove', e => { if (!drag) return; dragR = ratio(e); paintBar(dragR); paintTime(dragR * dur()); });
+bar.addEventListener('pointerup', () => { if (!drag) return; drag = false; if (dur()) vv.currentTime = dragR * dur(); refresh(); });
+bar.addEventListener('pointercancel', () => { drag = false; refresh(); });
+document.addEventListener('keydown', e => {
+  if (vm.hidden) return;
+  if (e.key === 'Escape') { if (!locked) cine ? exitCinema() : closeVideo(); }
+  else if (e.key === 'ArrowRight' && dur()) vv.currentTime = Math.min(dur(), vv.currentTime + 5);
+  else if (e.key === 'ArrowLeft' && dur()) vv.currentTime = Math.max(0, vv.currentTime - 5);
+  else if (e.key === ' ' && !['BUTTON', 'INPUT'].includes(document.activeElement.tagName)) { e.preventDefault(); vTog(); }
+});
+
+/* ======================= حالت سینمایی (افقی + تمام‌صفحه + کنترل‌های مخفی) ======================= */
+let cine = false, ctlT = 0, cineRot = false, locked = false, ulT = 0, wl = null; const vbx = $('#vbox'), fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function showCtl(keep) { if (locked) return; vbx.classList.add('show'); clearTimeout(ctlT); if (!keep && cine && !vv.paused) ctlT = setTimeout(() => vbx.classList.remove('show'), 3000); }
+function cineLayout() { vbx.classList.toggle('rot', cine && cineRot && innerHeight > innerWidth); } // فالبک برای دستگاه‌هایی که قفل جهت صفحه ندارند (مثل آیفون)
+async function enterCinema() {
+  if (cine) return; cine = true; vbx.classList.add('cine'); $('#vcin').textContent = '✕ خروج از سینمایی';
+  try { if (vbx.requestFullscreen) await vbx.requestFullscreen(); else if (vbx.webkitRequestFullscreen) vbx.webkitRequestFullscreen(); } catch (e) {}
+  let ok = false; try { await screen.orientation.lock('landscape'); ok = true; } catch (e) {}
+  cineRot = !ok; cineLayout(); showCtl(); try { wl = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function exitCinema(keepFs) {
+  if (!cine) return; cine = false; clearTimeout(ctlT); locked = false; vbx.classList.remove('cine', 'rot', 'show', 'lock', 'ulk'); $('#vcin').textContent = '🎬 سینمایی'; try { wl && wl.release(); } catch (e) {} wl = null;
+  try { screen.orientation.unlock(); } catch (e) {}
+  if (!keepFs && fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+}
+$('#vcin').onclick = () => cine ? exitCinema() : enterCinema();
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (cine && !fsEl()) { if (locked) { try { vbx.requestFullscreen && vbx.requestFullscreen().catch(() => {}); } catch (e) {} } else exitCinema(true); } }));
+addEventListener('resize', cineLayout); addEventListener('orientationchange', cineLayout);
+vbx.addEventListener('pointermove', () => { if (cine) showCtl(); });
+vv.addEventListener('pause', () => { if (cine) showCtl(true); }); vv.addEventListener('play', () => { if (cine) showCtl(); });
+// قفل: با یک ضربه گزینه‌ی 🔒 می‌آید؛ وقتی قفل است هیچ لمسی کاری نمی‌کند جز نشان دادن دکمه‌ی باز کردن قفل
+function showUl() { vbx.classList.add('ulk'); clearTimeout(ulT); ulT = setTimeout(() => vbx.classList.remove('ulk'), 2500); }
+function setLock(v) { locked = v; vbx.classList.toggle('lock', v); vbx.classList.remove('show', 'ulk'); clearTimeout(ctlT); $('#spm').hidden = true; if (v) toast('صفحه قفل شد'); else showCtl(); }
+$('#vlk').onclick = () => setLock(true); $('#vul').onclick = e => { e.stopPropagation(); setLock(false); };
+
+/* ======================= امکانات ویدیو: ±۱۰ ثانیه، سرعت، ادامه از جای قبلی ======================= */
+let curVid = '', lastSave = 0, vTry = 0, vWD = 0, vSrc = ''; const SPD = [.5, .75, 1, 1.25, 1.5, 1.75, 2];
+const spLabel = v => fd(String(v).replace('.', '٫')) + '×', spm = $('#spm');
+// دکمه سرعت: لیست انتخاب باز می‌شود
+$('#vsp').onclick = e => { e.stopPropagation(); if (spm.hidden) { spm.innerHTML = SPD.map(v => `<button data-sp="${v}" class="${v === vv.playbackRate ? 'on' : ''}">${spLabel(v)}</button>`).join(''); spm.hidden = false; showCtl(true); } else spm.hidden = true; };
+spm.onclick = e => { const b = e.target.closest('[data-sp]'); if (!b) return; vv.playbackRate = +b.dataset.sp; $('#vsp').textContent = spLabel(vv.playbackRate); spm.hidden = true; showCtl(); };
+document.addEventListener('click', e => { if (!e.target.closest('.spw')) spm.hidden = true; });
+// بارگذاری مطمئن: اگر خطا یا گیر کرد، خودکار تا ۴ بار با آدرس تازه دوباره تلاش می‌کند
+function vLoad(src, n = 0) {
+  clearTimeout(vWD); vSrc = src; vTry = n;
+  vv.src = n ? src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now() : src; vv.load(); vv.play().catch(() => {});
+  vWD = setTimeout(() => { if (vv.readyState < 1 && !vm.hidden) vRetry(); }, 12000);
+}
+function vRetry() {
+  if (vm.hidden || !vSrc) return; clearTimeout(vWD);
+  if (vTry >= 4) { toast('ویدیو بارگذاری نشد؛ اینترنت یا مسیر فایل را بررسی کنید و دوباره روی آن بزنید.'); return; }
+  const t = vTry + 1; toast('در حال تلاش دوباره ' + fd(t) + '…'); setTimeout(() => { if (!vm.hidden && vSrc) vLoad(vSrc, t); }, 500 * t);
+}
+vv.addEventListener('loadedmetadata', () => clearTimeout(vWD));
+vv.addEventListener('timeupdate', () => { const n = Date.now(); if (curVid && dur() && n - lastSave > 3000) { lastSave = n; store.set('nexushub-pos:' + curVid, vv.currentTime > dur() - 10 ? 0 : Math.floor(vv.currentTime)); } });
+vv.addEventListener('loadedmetadata', () => { const t = +store.get('nexushub-pos:' + curVid, 0); if (t > 5 && t < dur() - 10) { vv.currentTime = t; toast('ادامه از ' + fmt(t)); } });
+
+/* ======================= ساختار پوشه‌ها و اسکن خودکار =======================
+   کنار index.html سه پوشه بسازید (هر حالت یک پوشه): horror  sad  happy  — داخل هرکدام:
+     covers/video.jpg , covers/music.jpg   ← یک کاور برای همه‌ی ویدیوها + یک کاور برای همه‌ی آهنگ‌ها
+     videos/video1.mp4 … video50.mp4       ← تا ۵۰ ویدیو
+     music/song1.mp3 … song50.mp3          ← تا ۵۰ آهنگ
+     stories/story1.txt … story50.txt      ← تا ۵۰ داستان (خط اول = عنوان، بقیه = متن؛ UTF-8)
+   هر چندتا فایل بگذارید همان‌ها نشان داده می‌شود و کد عوض نمی‌شود. (اگر ۱۰ شماره‌ی پشت‌سرهم خالی باشد، اسکن همان‌جا تمام می‌شود.) */
+const MEDIA = { max: 50, chunk: 10, video: { dir: 'videos', prefix: 'video', ext: 'mp4' }, song: { dir: 'music', prefix: 'song', ext: 'mp3' }, story: { dir: 'stories', prefix: 'story', ext: 'txt' }, cover: { video: 'covers/video.jpg', song: 'covers/music.jpg' } };
+const MODES = {
+  horror: { dir: 'horror', sw: 'داستان ترسناک', h1: 'به دنیای افسانه‌ای خوش آمدید', sub: 'چراغ‌ها خاموش می‌شوند و در تاریکی چیزی نفس می‌کشد. اگر جرأت دارید، ویدیوها را تماشا کنید.' },
+  sad: { dir: 'sad', sw: 'داستان غمگین', h1: 'اینجا، دل‌های دلتنگ آرام می‌گیرند', sub: 'باران بی‌صدا می‌بارد و هیچ‌کس نیست که صدایت را بشنود. خاطره‌ها یکی‌یکی از تاریکی برمی‌گردند و دل، سنگین‌تر از همیشه است.' },
+  happy: { dir: 'happy', sw: 'داستان زیبا', h1: 'بیا با هم خوش بگذرانیم!', sub: 'موسیقی شاد، ویدیوهای باحال و کلی انرژی مثبت؛ بساط سرگرمی پهن است. بشین و لذت ببر!' }
+};
+const LIB = {}; let libTok = 0; const FILE = location.protocol === 'file:', fileUrl = (m, k, n) => `${MODES[m].dir}/${MEDIA[k].dir}/${MEDIA[k].prefix}${n}.${MEDIA[k].ext}`;
+function mediaProbe(u, tag) { return new Promise(res => { const e = document.createElement(tag); e.preload = 'metadata'; e.muted = true; let tm; const done = ok => { clearTimeout(tm); e.onloadedmetadata = e.onerror = null; e.removeAttribute('src'); e.load(); res(ok); }; tm = setTimeout(() => done(false), 8000); e.onloadedmetadata = () => done(true); e.onerror = () => done(false); e.src = u; }); }
+async function head(u, tag) { // وجود فایل را بدون دانلود آن بررسی می‌کند
+  if (!FILE) { try { const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000); const r = await fetch(u, { method: 'HEAD', cache: 'no-store', signal: c.signal }); clearTimeout(tm); return r.ok && !/html/i.test(r.headers.get('content-type') || ''); } catch (e) {} }
+  return tag ? mediaProbe(u, tag) : false;
+}
+async function scan(m, k) { // ۱۰تا‌۱۰تا بررسی می‌کند و بعد از اولین دسته‌ی خالی می‌ایستد
+  const tag = k === 'video' ? 'video' : k === 'song' ? 'audio' : '', found = [];
+  for (let s = 1; s <= MEDIA.max; s += MEDIA.chunk) {
+    const ns = Array.from({ length: Math.min(MEDIA.chunk, MEDIA.max - s + 1) }, (_, i) => s + i), ok = await Promise.all(ns.map(n => head(fileUrl(m, k, n), tag))), hit = ns.filter((n, i) => ok[i]);
+    found.push(...hit); if (!hit.length) break;
+  }
+  return found;
+}
+function stopAll() { // هنگام عوض شدن حالت: همه‌چیز بسته می‌شود
+  if (!vm.hidden) closeVideo(); closeStory(); au.pause(); au.removeAttribute('src'); tried = false; idx = 0; $('#mt').textContent = '—'; $('#ma').textContent = ''; $('#disc').innerHTML = ''; hideMp();
+}
+// شماره‌ی ترتیبی فارسی: اول، دوم، سوم، …، پنجاهم
+function faOrd(n) {
+  const U = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'], T = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'], D = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  if (n === 1) return 'اول'; if (n === 3) return 'سوم'; if (n === 30) return 'سی‌ام';
+  const t = Math.floor(n / 10), u = n % 10;
+  if (n > 20 && u === 3) return D[t] + ' و سوم';
+  return (n < 10 ? U[n] : n < 20 ? T[n - 10] : D[t] + (u ? ' و ' + U[u] : '')) + 'م';
+}
+const LIBP = {}; let libP = Promise.resolve();
+function buildLib(m) { // پوشه‌ی یک حالت فقط یک‌بار اسکن می‌شود
+  return LIBP[m] || (LIBP[m] = (async () => {
+    const [v, s, t] = await Promise.all([scan(m, 'video'), scan(m, 'song'), scan(m, 'story')]);
+    const txt = await Promise.all(t.map(n => fetch(fileUrl(m, 'story', n)).then(r => r.ok ? r.text() : '').catch(() => '')));
+    const d = MODES[m].dir, stories = [];
+    t.forEach((n, i) => { const body = txt[i].replace(/^\uFEFF/, '').replace(/\r/g, '').trim(); if (body) stories.push({ title: `${MODES[m].sw} ${faOrd(n)}`, body }); }); // عنوان‌ها: «داستان ترسناک اول»، «داستان غمگین دوم»، …
+    LIB[m] = {
+      v: v.map(n => ({ id: m + '-video' + n, title: 'ویدیوی ' + fd(n), src: fileUrl(m, 'video', n), cover: `${d}/${MEDIA.cover.video}` })),
+      s: s.map(n => ({ id: m + '-song' + n, title: 'آهنگ ' + fd(n), artist: 'NexusHub', src: fileUrl(m, 'song', n), cover: `${d}/${MEDIA.cover.song}` })), t: stories
+    };
+  })());
+}
+async function loadLibrary(m) {
+  const tok = ++libTok; stopAll();
+  if (!LIB[m]) for (const [a, b] of [['#ve', '#vg'], ['#se', '#sl'], ['#te', '#tl']]) { $(a).textContent = 'در حال بررسی فایل‌ها…'; $(a).hidden = false; $(b).innerHTML = ''; }
+  await buildLib(m); if (tok !== libTok) return;
+  ({ v: VIDEOS, s: SONGS, t: STORIES } = LIB[m]);
+  const q = $('#q').value; renderVideos(q); renderSongs(q); renderStories(q); loadTrack(0, false);
+  setTimeout(async () => { for (const k of Object.keys(MODES)) { try { await buildLib(k); } catch (e) {} } }, 1200); // بقیه‌ی حالت‌ها در پس‌زمینه آماده می‌شوند
+}
+// روشن شدن خودکار کارتِ وسطِ ردیف ویدیوها هنگام اسکرول (گوشی)
+function litRow() {
+  if (hov) return; const row = $('#vg'), rc = row.getBoundingClientRect(), mid = rc.left + rc.width / 2; let best = null, bd = 1e9;
+  row.querySelectorAll('.card').forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = c; } });
+  row.querySelectorAll('.card.lit').forEach(c => c !== best && c.classList.remove('lit')); if (best) best.classList.add('lit');
+}
+{ let q = 0; $('#vg').addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; litRow(); }); }, { passive: true }); addEventListener('resize', litRow); }
+
+// حالت پایان ویدیو: توقف / تکرار / ویدیوی بعدی
+let vEnd = store.get('nexushub-vend', 'none'); const VEND = { none: ['⏹', 'پایان ویدیو: توقف'], one: ['🔂', 'تکرار همین ویدیو'], next: ['⏭', 'پخش خودکار ویدیوی بعدی'] };
+if (!VEND[vEnd]) vEnd = 'none'; $('#vrp').textContent = VEND[vEnd][0];
+$('#vrp').onclick = () => { const k = Object.keys(VEND); vEnd = k[(k.indexOf(vEnd) + 1) % k.length]; store.set('nexushub-vend', vEnd); $('#vrp').textContent = VEND[vEnd][0]; toast(VEND[vEnd][1]); showCtl(); };
+vv.addEventListener('ended', () => {
+  if (vEnd === 'one') { vv.currentTime = 0; vv.play().catch(() => {}); }
+  else if (vEnd === 'next') { const n = VIDEOS[VIDEOS.findIndex(x => x.id === curVid) + 1]; if (n) openVideo(n.id); else toast('این آخرین ویدیو بود'); }
+});
+
+// خواندن داستان
+const smod = $('#sm'), sbody = $('#sb'), SFS = [1.05, 1.2, 1.4, 1.65]; let sfi = Math.min(3, Math.max(0, parseInt(store.get('nexushub-sfi', '1')) || 0));
+const paintSfs = () => sbody.style.setProperty('--sfs', SFS[sfi] + 'rem');
+function openStory(i) { const s = STORIES[i]; if (!s) return; $('#stt').textContent = s.title; sbody.innerHTML = s.body.split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join(''); sbody.scrollTop = 0; paintSfs(); smod.hidden = false; document.body.classList.add('sopen'); document.body.style.overflow = 'hidden'; }
+function closeStory() { if (smod.hidden) return; smod.hidden = true; document.body.classList.remove('sopen'); document.body.style.overflow = ''; }
+$('#sx').onclick = closeStory; smod.addEventListener('click', e => { if (e.target === smod) closeStory(); });
+$('#szm').onclick = () => { sfi = Math.max(0, sfi - 1); store.set('nexushub-sfi', sfi); paintSfs(); }; $('#szp').onclick = () => { sfi = Math.min(3, sfi + 1); store.set('nexushub-sfi', sfi); paintSfs(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !smod.hidden) closeStory(); });
+
+/* ======================= کلیک‌ها و جستجو ======================= */
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) return openVideo(o.dataset.open);
+  const t = e.target.closest('[data-story]'); if (t) return openStory(+t.dataset.story);
+  const s = e.target.closest('[data-song]'); if (s) { const i = +s.dataset.song; i === idx && au.src ? togglePlay() : loadTrack(i, true); }
+});
+$('#q').addEventListener('input', e => { renderVideos(e.target.value); renderSongs(e.target.value); renderStories(e.target.value); });
+
+/* ======================= تم‌ها و پس‌زمینه متحرک ======================= */
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], figs = [], eyes = [], ripples = [], mode = 'horror', W, H;
+const R = (a, b) => a + Math.random() * (b - a);
+function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+function seed() {
+  const m = innerWidth < 700;
+  if (mode === 'sad') { parts = Array.from({ length: m ? 170 : 320 }, () => ({ x: R(0, W + 100), y: R(0, H), l: R(20, 40), v: R(6, 11), a: R(.15, .45) })); figs = []; eyes = []; }
+  else if (mode === 'happy') { parts = Array.from({ length: m ? 34 : 80 }, () => ({ x: R(0, W), y: R(0, H), s: R(2, 5), v: R(.4, 1.3), d: R(-.4, .4), ph: R(0, 6.3), h: Math.floor(R(0, 360)), k: Math.random() < .5 })); figs = []; eyes = []; }
+  else {
+    parts = Array.from({ length: m ? 35 : 70 }, () => ({ x: R(0, W), y: R(0, H), s: R(.8, 2.4), v: R(.2, .7), d: R(-.3, .3), a: R(.2, .7) }));
+    figs = Array.from({ length: m ? 3 : 5 }, () => ({ x: R(0, W), h: R(H * .35, H * .6), w: R(50, 80), ph: R(0, 6), sp: R(.0004, .0009), a: R(.08, .2) }));
+    eyes = Array.from({ length: m ? 2 : 3 }, () => ({ x: R(40, W - 40), y: R(H * .2, H * .8), t: R(0, 6000), life: R(1800, 3200), gap: R(4000, 11000) }));
+  }
+}
+let last = 0;
+function draw(t) {
+  requestAnimationFrame(draw);
+  if (document.hidden || !vm.hidden || introOn || document.body.classList.contains('sopen')) return; // وقتی تب پنهان است یا ویدیو باز است، پس‌زمینه متوقف می‌شود
+  if (t - last < (LITE ? 42 : 30)) return; last = t; // حدود ۳۰ فریم در ثانیه
+  cx.clearRect(0, 0, W, H);
+  if (mode === 'sad') {
+    cx.lineWidth = 1.5;
+    for (const p of parts) { cx.strokeStyle = `rgba(110,140,190,${p.a})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - 4, p.y + p.l); cx.stroke(); p.y += p.v; p.x -= .6; if (p.y > H) { if (Math.random() < .12 && ripples.length < 24) ripples.push({ x: p.x, y: H - R(4, 40), r: 1, a: .5 }); p.y = -p.l; p.x = R(0, W + 100); } }
+    for (let i = ripples.length - 1; i >= 0; i--) { const q = ripples[i]; q.r += .7; q.a -= .012; if (q.a <= 0) { ripples.splice(i, 1); continue; } cx.strokeStyle = `rgba(140,170,220,${q.a})`; cx.beginPath(); cx.ellipse(q.x, q.y, q.r * 2.2, q.r * .6, 0, 0, 7); cx.stroke(); }
+  } else if (mode === 'happy') { // کنفتی‌های رنگی که آرام می‌ریزند
+    cx.shadowBlur = 0;
+    for (const p of parts) { cx.fillStyle = `hsla(${p.h},95%,65%,.8)`; const x = p.x + Math.sin(t * .001 + p.ph) * 14; if (p.k) { cx.beginPath(); cx.arc(x, p.y, p.s, 0, 7); cx.fill(); } else cx.fillRect(x, p.y, p.s * 1.6, p.s); p.y += p.v; p.x += p.d; if (p.y > H + 8) { p.y = -8; p.x = R(0, W); } }
+  } else {
+    for (const f of figs) { // سایه‌های محوِ در حال حرکت
+      const x = f.x + Math.sin(t * f.sp + f.ph) * 70, al = f.a * (.55 + .45 * Math.sin(t * f.sp * 1.7 + f.ph)), top = H - f.h;
+      cx.shadowBlur = LITE ? 0 : 45; cx.shadowColor = 'rgba(140,0,12,.75)'; cx.fillStyle = `rgba(30,0,3,${al * 4})`;
+      cx.beginPath(); cx.arc(x, top + f.w * .3, f.w * .26, 0, 7); cx.fill();
+      cx.beginPath(); cx.ellipse(x, top + f.h * .55, f.w * .5, f.h * .45, 0, 0, 7); cx.fill();
+    }
+    for (const e of eyes) { // چشم‌های سرخ که گاهی در تاریکی باز و بسته می‌شوند
+      e.t += 33; const k = (e.t - e.gap) / e.life;
+      if (k > 1) { e.t = 0; e.x = R(40, W - 40); e.y = R(H * .2, H * .8); e.gap = R(4000, 11000); }
+      else if (k > 0) { cx.fillStyle = `rgba(255,20,30,${Math.sin(k * Math.PI) * .75})`; cx.shadowColor = '#f00'; cx.shadowBlur = LITE ? 0 : 14; for (const dx of [-11, 11]) { cx.beginPath(); cx.ellipse(e.x + dx, e.y, 3.5, 1.6, 0, 0, 7); cx.fill(); } }
+    }
+    cx.shadowBlur = 0;
+    for (const p of parts) { cx.fillStyle = `rgba(210,20,30,${p.a})`; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); p.y -= p.v; p.x += p.d; if (p.y < -5) { p.y = H + 5; p.x = R(0, W); } }
+  }
+}
+function setTheme(t) {
+  mode = t; document.documentElement.dataset.theme = t; store.set('nexushub-theme', t);
+  document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $('#ttl').textContent = MODES[t].h1; $('#sub').textContent = MODES[t].sub; accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); seed(); neonKick(); libP = loadLibrary(t);
+}
+document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+addEventListener('resize', () => { size(); seed(); fit(); }); addEventListener('orientationchange', () => setTimeout(() => { size(); seed(); fit(); }, 250)); size();
+
+/* ======================= تیتر نئونیِ خراب (حالت ترسناک) ======================= */
+const ttl = $('#ttl'), sub = $('#sub'); let neonT = 0;
+function neonSet(s) { ttl.classList.toggle('off', s === 'off'); ttl.classList.toggle('dim', s === 'dim'); sub.classList.toggle('dip', s !== 'on'); }
+function neonRun(steps, i = 0) {
+  if (mode !== 'horror' || RM) return neonSet('on');
+  if (i >= steps.length) { neonSet('on'); neonT = setTimeout(neonBurst, R(1400, 5200)); return; }
+  neonSet(steps[i][0]); neonT = setTimeout(() => neonRun(steps, i + 1), steps[i][1]);
+}
+function neonBurst() {
+  const s = [], n = 2 + Math.floor(Math.random() * 5);
+  for (let i = 0; i < n; i++) s.push([Math.random() < .6 ? 'off' : 'dim', R(35, 150)], ['on', R(25, 130)]);
+  if (Math.random() < .3) s.push(['off', R(450, 1100)]); // گاهی مدتی کامل خاموش می‌شود
+  neonRun(s);
+}
+function neonKick() { clearTimeout(neonT); neonSet('on'); if (mode === 'horror' && !RM) neonT = setTimeout(neonBurst, R(900, 2200)); }
+
+/* ======================= چراغ‌قوه و رعدوبرق (حالت ترسناک) ======================= */
+{ let mx = 0, my = 0, mq = 0; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!mq) mq = requestAnimationFrame(() => { mq = 0; const d = document.documentElement.style; d.setProperty('--mx', mx + 'px'); d.setProperty('--my', my + 'px'); }); }, { passive: true }); }
+function lightning() {
+  if (mode === 'horror' && !RM && vm.hidden) { const f = $('#flash'), on = v => () => f.classList.toggle('on', v); [[0, 1], [70, 0], [150, 1], [260, 0]].forEach(([t, v]) => setTimeout(on(!!v), t)); }
+  setTimeout(lightning, R(9000, 22000));
+}
+setTimeout(lightning, R(8000, 14000));
+
+/* ======================= اینترو: حروف از گوشه‌ها می‌آیند ← برخورد و جرقه ← نور ← خط ← پودر ======================= */
+let introOn = true, introRAF = 0; const introT = [], later = (fn, ms) => introT.push(setTimeout(fn, ms));
+function boom(c) { // صدای عمیق و سینمایی با Web Audio
+  const t = c.currentTime, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + 2.6); g.connect(c.destination);
+  const o = c.createOscillator(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(32, t + 1.8); o.connect(g); o.start(t); o.stop(t + 2.7);
+  const o2 = c.createOscillator(), g2 = c.createGain(), f = c.createBiquadFilter(); o2.type = 'sawtooth'; o2.frequency.value = 55; f.type = 'lowpass'; f.frequency.value = 300;
+  g2.gain.setValueAtTime(0, t + .3); g2.gain.linearRampToValueAtTime(.12, t + 1); g2.gain.exponentialRampToValueAtTime(.001, t + 2.8);
+  o2.connect(f); f.connect(g2); g2.connect(c.destination); o2.start(t + .3); o2.stop(t + 2.9);
+}
+function thump(c) { // تپش عمیق
+  const t = c.currentTime, g = c.createGain(), o = c.createOscillator(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.55, t + .04); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+  o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(34, t + .9); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.2);
+}
+function slash(c) { // صدای عبور خط نور
+  const t = c.currentTime, n = Math.floor(c.sampleRate * .35), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.2;
+  f.frequency.setValueAtTime(5000, t); f.frequency.exponentialRampToValueAtTime(900, t + .3); g.gain.value = .5; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+}
+function endIntro() { if (!introOn) return; introOn = false; introT.forEach(clearTimeout); cancelAnimationFrame(introRAF); $('#intro').classList.add('out'); document.body.style.overflow = ''; document.body.classList.add('rise'); setTimeout(() => document.body.classList.remove('rise'), 1500); setTimeout(() => $('#intro').remove(), 1300); }
+// قبل از ورود به سایت، صبر می‌کند اسکن پوشه‌ها تمام شود (حداکثر ۲٫۵ ثانیه) تا کاربر همه‌چیز را آماده ببیند
+const introEnd = () => Promise.race([libP, new Promise(r => setTimeout(r, 2500))]).then(endIntro, endIntro);
+$('#intro').onclick = endIntro;
+try { const c = getCtx(); if (c) { const go = () => { if (introOn) boom(c); }; c.state === 'running' ? go() : c.resume().then(go).catch(() => {}); } } catch (e) {}
+
+async function runIntro() {
+  later(endIntro, 8000); // پشتیبان
+  if (RM) { later(endIntro, 1500); return; }
+  try { await Promise.race([document.fonts.load('800 40px Vazirmatn'), new Promise(r => setTimeout(r, 700))]); } catch (e) {}
+  const cvs = $('#ic'), g = cvs.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, LITE ? 1.25 : 1.5), w = innerWidth, h = innerHeight; cvs.width = w * dpr; cvs.height = h * dpr;
+  const TXT = 'NexusHub', fs = Math.min(104, Math.max(42, w * .11)), font = `800 ${fs}px Vazirmatn,sans-serif`, pad = Math.ceil(fs * .6), ch = Math.ceil(fs * 1.3) + pad * 2, cy = h / 2, st = LITE ? 3 : 2;
+  g.font = font; const ws = [...TXT].map(c => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0), x0 = (w - total) / 2;
+  const DIRS = [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0]], DEL = [0, 280, 560, 840, 980, 700, 420, 140], FL = 560;
+  const TG = 1700, TS = 2500, TD = 3150; // نور زیر حروف، عبور خط، شروع پودر شدن (میلی‌ثانیه)
+  const mk = (c, wd, fill, glow, blur) => { const k = document.createElement('canvas'); k.width = Math.ceil(wd) + pad * 2; k.height = ch; const q = k.getContext('2d'); q.font = font; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = fill; if (glow) { q.shadowColor = glow; q.shadowBlur = blur; q.fillText(c, k.width / 2, ch / 2); } q.fillText(c, k.width / 2, ch / 2); return k; };
+  const rank = DEL.slice().sort((a, b) => a - b);
+  const L = [...TXT].map((c, i) => {
+    const tx = x0 + ws.slice(0, i).reduce((a, b) => a + b, 0) + ws[i] / 2, ox = w / 2 + DIRS[i][0] * w * .8, oy = cy + DIRS[i][1] * h * .8, vx = ox - tx, vy = oy - cy, n = Math.hypot(vx, vy) || 1;
+    const l = { tx, w: ws[i], ox, oy, d: DEL[i], rot: (i % 2 ? 1 : -1) * R(.5, 1.1), dx: vx / n, dy: vy / n, hit: false, ht: -1e9, pd: rank.indexOf(DEL[i]) * 55, dust: [],
+      spr: mk(c, ws[i], '#c2101f', 'rgba(190,0,16,.9)', fs * .3), hot: mk(c, ws[i], '#fff3e6', 'rgba(255,150,60,.95)', fs * .35) };
+    const m = mk(c, ws[i], '#fff'), id = m.getContext('2d').getImageData(0, 0, m.width, m.height).data; // شکل حرف ← ذرات پودر
+    for (let y = 0; y < m.height; y += st) for (let x = 0; x < m.width; x += st) if (id[(y * m.width + x) * 4 + 3] > 120) l.dust.push({ lx: x - m.width / 2, ly: y - ch / 2, a: R(0, 300), v: R(350, 800), j: R(-.3, .3), z: st * 1.2 + .4, X: 0, Y: 0, al: 0, b: 0 });
+    return l;
+  });
+  const sparks = [], fired = {}; let t0 = 0, last = 0, lastHit = -1e9;
+  const impact = (l, T) => { l.hit = true; l.ht = lastHit = T; for (let i = 0; i < (LITE ? 16 : 28) && sparks.length < 380; i++) { const a = R(0, 6.283), v = R(300, 1100); sparks.push({ x: l.tx + R(-l.w / 3, l.w / 3), y: cy + R(-fs * .3, fs * .3), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: R(.5, 1.1), age: 0, z: R(1.2, 2.8) }); } };
+  const COL = ['#d3101f', '#b2452a', '#7a716d'];
+  function loop(now) {
+    introRAF = requestAnimationFrame(loop); if (!t0) t0 = last = now; const T = now - t0, dt = Math.min(.05, (now - last) / 1000); last = now;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const sh = Math.max(0, 1 - (T - lastHit) / 150) * (LITE ? 4 : 6); if (sh) g.translate(R(-sh, sh), R(-sh, sh));
+    const ga = Math.min(1, Math.max(0, (T - TG) / 500)) * (T > TD ? Math.max(0, 1 - (T - TD) / 900) : 1); // نور زیر حروف
+    if (ga > 0) { g.save(); g.translate(w / 2, cy + fs * .42); g.scale(1, .32); const r = total * .75, gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(255,90,40,${.6 * ga})`); gr.addColorStop(1, 'rgba(150,0,15,0)'); g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
+    for (const l of L) { // حروف: پرتاب از گوشه با شتاب (ضربه‌ی محکم)
+      const p = Math.min(1, Math.max(0, (T - l.d) / FL)); if (p <= 0) continue; if (p >= 1 && !l.hit) impact(l, T); if (T >= TD + l.pd) continue;
+      const e = p * p * p; g.save(); g.translate(l.ox + (l.tx - l.ox) * e, l.oy + (cy - l.oy) * e); g.rotate((1 - e) * l.rot); g.drawImage(l.spr, -l.spr.width / 2, -ch / 2);
+      const ha = 1 - (T - l.ht) / 260; if (ha > 0) { g.globalAlpha = ha; g.drawImage(l.hot, -l.hot.width / 2, -ch / 2); } g.restore();
+    }
+    if (!fired.th && T >= 1540) { fired.th = true; try { if (AC && AC.state === 'running') thump(AC); } catch (e) {} }
+    const sp = (T - TS) / 700; // خط نوری که از وسط حروف رد می‌شود
+    if (sp > 0 && sp < 1) { if (!fired.sl) { fired.sl = true; try { if (AC && AC.state === 'running') slash(AC); } catch (e) {} } const sw = w * .35, sx = -sw + (w + sw * 2) * sp, gr = g.createLinearGradient(sx, 0, sx + sw, 0); gr.addColorStop(0, 'rgba(255,60,70,0)'); gr.addColorStop(.5, 'rgba(255,232,222,1)'); gr.addColorStop(1, 'rgba(255,60,70,0)'); g.fillStyle = gr; g.fillRect(sx, cy - 1.5, sw, 3); g.globalAlpha = .3; g.fillRect(sx, cy - 8, sw, 16); g.globalAlpha = 1; }
+    g.globalCompositeOperation = 'lighter'; // جرقه‌ها
+    for (let i = sparks.length - 1; i >= 0; i--) { const q = sparks[i]; q.age += dt; if (q.age > q.life) { sparks.splice(i, 1); continue; } const px = q.x, py = q.y; q.vy += 380 * dt; q.x += q.vx * dt; q.y += q.vy * dt; g.strokeStyle = `rgba(255,${150 + (q.z * 30 | 0)},70,${1 - q.age / q.life})`; g.lineWidth = q.z; g.beginPath(); g.moveTo(px, py); g.lineTo(q.x, q.y); g.stroke(); }
+    g.globalCompositeOperation = 'source-over';
+    for (const l of L) { // پودر شدن: هر حرف از همان مسیری که آمده برمی‌گردد و از صفحه بیرون می‌رود
+      const base = TD + l.pd; if (T < base) continue;
+      for (const q of l.dust) { const age = (T - base - q.a - (q.lx / l.w + .5) * 250) / 1000, d = age > 0 ? q.v * age + 1500 * age * age : 0;
+        q.X = l.tx + q.lx + l.dx * d - l.dy * q.j * d; q.Y = cy + q.ly + l.dy * d + l.dx * q.j * d; q.al = age <= 0 ? 1 : Math.max(0, 1 - Math.max(0, age - .45) / .55); q.b = age < .15 ? 0 : age < .4 ? 1 : 2; }
+    }
+    for (let b = 0; b < 3; b++) { g.fillStyle = COL[b]; for (const l of L) { if (T < TD + l.pd) continue; for (const q of l.dust) if (q.b === b && q.al > .02) { g.globalAlpha = q.al; g.fillRect(q.X, q.Y, q.z, q.z); } } }
+    g.globalAlpha = 1;
+  }
+  introRAF = requestAnimationFrame(loop); later(introEnd, 4850);
+}
+
+/* ======================= شروع ======================= */
+document.body.style.overflow = 'hidden';
+document.querySelectorAll('input[type=range]').forEach(paint);
+const st = store.get('nexushub-theme', 'horror'); setTheme(MODES[st] ? st : 'horror');
+requestAnimationFrame(draw);
+runIntro().catch(() => later(endIntro, 800));
+</script>
+</body>
+</html>
